@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}My Django Site{% endblock %}</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <!-- Tailwind CSS via CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-blue-200 text-gray-900">
+
+    <!-- Header Section (Common for all pages) -->
+    {% block header %}
+    <!-- Page-specific content will go here -->
+    {% endblock %}
+
+    <!-- Main content area -->
+    <main class="p-6">
+        {% block content %}
+        <!-- Page-specific content will go here -->
+        {% endblock %}
+    </main>
+
+    <!-- Footer Section (Common for all pages) -->
+    <footer class="p-4 bg-white text-center font-semibold border-t border-blue-300">
+        <p>&copy; 2025, All Rights Reserved By InsightHub</p>
+    </footer>
+
+    {% block scripts %}
+    <!-- Optionally, add page-specific JS here -->
+    {% endblock %}
+</body>
+</html>
