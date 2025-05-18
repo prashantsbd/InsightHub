@@ -7,7 +7,7 @@ from django.contrib import messages
 # Create your views here.
 
 def register_page(request):
-    return render(request, 'accounts/register.html')
+    return render(request, 'accounts/old_reg.html')
 
 def login_page(request):
-    return render(request,'accounts/login1.html')
+    return render(request,'accounts/old_login.html')
