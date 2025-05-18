@@ -10,4 +10,4 @@ def register_page(request):
     return render(request, 'accounts/old_reg.html')
 
 def login_page(request):
-    return render(request,'accounts/old_login.html')
+    return render(request,'accounts/login.html')
