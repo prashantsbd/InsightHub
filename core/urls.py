@@ -21,5 +21,6 @@ from insight_hub import urls as insight_urls
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('',include(insight_urls),name="main")
+    path('',include(insight_urls),name="main"),
+    path('oauth_login/',include('allauth.urls')),
 ]

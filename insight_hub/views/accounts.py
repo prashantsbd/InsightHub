@@ -11,3 +11,7 @@ def register_page(request):
 
 def login_page(request):
     return render(request,'accounts/old_login.html')
+
+def logout_page(request):
+    logout(request)
+    return redirect("dashboard")
