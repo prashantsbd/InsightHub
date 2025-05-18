@@ -16,7 +16,10 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from django.urls.conf import include
+from insight_hub import urls as insight_urls
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('',include(insight_urls),name="main")
 ]
