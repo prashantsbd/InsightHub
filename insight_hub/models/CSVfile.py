@@ -1,5 +1,5 @@
 from django.db import models
-from .models import Dashboard  # Assuming the Dashboard model is in the same app
+from .dashboard import Dashboard  # Assuming the Dashboard model is in the same app
 
 class CSVFile(models.Model):
     dashboard = models.OneToOneField(Dashboard, on_delete=models.CASCADE, null=False, related_name="csv_file")  # OneToOne with Dashboard, not null
