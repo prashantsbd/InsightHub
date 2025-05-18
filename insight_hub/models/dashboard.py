@@ -2,7 +2,7 @@ from django.db import models
 from django.contrib.auth.models import User
 
 class Dashboard(models.Model):
-    user = models.ForeignKey(User, on_delete=models.CASCADE, null=False, related_name="dashboards")  # User as OneToOne field, not null
+    user = models.ForeignKey(User, on_delete=models.CASCADE, null=False, related_name="dashboards")  # User as ManyToOne field, not null
     title = models.CharField(max_length=200, null=False)  # Title, not null
     description = models.TextField(null=True, blank=True)  # Description, nullable
     is_public = models.BooleanField(default=False)  # Boolean field to specify public or not
