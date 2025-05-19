@@ -26,14 +26,14 @@
                 <div class="one-tap flex flex-row space-x-6 pb-6 w-full justify-center">
                     <div class="cursor-pointer border-2 py-2 flex text-center justify-center items-center go google rounded-2xl font-semibold max-w-sm w-full">
                         <i class="fa-brands fa-google mr-2"></i> 
-                            <form action="{% provider_login_url 'google' %}" method="post">
+                            <form action="{% provider_login_url 'google' next=request.GET.next %}" method="post">
                                 {% csrf_token %}
                                 <button type="submit">Continue with google</button>
                             </form>
                     </div>
                     <div class="cursor-pointer border-2 py-2 flex text-center justify-center items-center go github rounded-2xl font-semibold bg-gray-900 text-white max-w-sm w-full">
                         <i class="fa-brands fa-github mr-2"></i> 
-                            <form action="{% provider_login_url 'github' %}" method="post">
+                            <form action="{% provider_login_url 'github' next=request.GET.next %}" method="post">
                                 {% csrf_token %}
                                 <button type="submit">Continue with github</button>
                             </form>                        

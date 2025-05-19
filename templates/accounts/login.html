@@ -32,7 +32,7 @@
                     </div>
                     <div class="cursor-pointer border-2 py-2 flex text-center justify-center items-center go github rounded-2xl font-semibold bg-gray-900 text-white"> 
                         <i class="fa-brands fa-github mr-2"></i>
-                            <form action="/oauth_login/github/login/" method="post">
+                            <form action="{% provider_login_url 'github' next=request.GET.next %}" method="post">
                                 {% csrf_token %}
                                 <button type="submit">Continue with github</button>
                             </form>
@@ -76,7 +76,7 @@
                 <button
                 type="button"
                 class="w-full bg-gray-200 text-black rounded-lg px-4 py-2 hover:bg-white-700 font-semibold mt-[10px]"
-                onclick="if (typeof dashboard !== 'undefined' && dashboard) { window.location.href='/register/?dashboard=' + dashboard; } else { window.location.href='/register'; }"
+                onclick="redirect_func()"
                 >
                 Don't have an account ?
                 </button>
@@ -93,6 +93,15 @@
 
     const urlParams = new URLSearchParams(window.location.search);
     const dashboard = urlParams.get('dashboard');
+    const next= urlParams.get('next');
+    
+    function redirect_func(){
+        if (typeof dashboard !== 'undefined' && dashboard)
+         { var new_url='/register/?dashboard=' + dashboard +"&"+"next="+next;
+            window.location.href=new_url; } 
+        else { window.location.href='/register'; }
+    }
+
 
     document.addEventListener("DOMContentLoaded", function() {
         const form = document.getElementById("loginForm");
