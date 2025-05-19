@@ -11,6 +11,7 @@ urlpatterns = [
     path("update_dashboard/<uuid:id>/",views.update_dashboard,name="update_dashboard"),
     path("create_chart/<uuid:id>/",views.create_chart,name="create_chart"),
     path("update_chart/<uuid:id>/",views.update_chart,name="update_chart"),
+    path("delete_chart/<int:id>/",views.delete_chart,name="delete_chart"),
 
 
     path("api/register/", api_accounts.register_api, name="register_api"),

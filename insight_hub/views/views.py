@@ -18,6 +18,14 @@ def dashboard(request, id):
     dashboard_obj = get_object_or_404(Dashboard, id=id)
     if dashboard_obj.is_public:
         chart_objs=Chart.objects.filter(dashboard=dashboard_obj)
+        chart_data = []
+        for chart in chart_objs:
+            chart_data.append({
+                "title": chart.title,
+                "description": chart.description,
+                "data": chart.get_chart_data(),
+            })
+        print(chart_data)
         return render(request,'insighthub/dashboard.html',{"dashboard":dashboard_obj,"charts":chart_objs})
     elif request.user.is_authenticated:
         if request.user == dashboard_obj.user or request.user in dashboard_obj.allowed_users.all():
@@ -100,11 +108,9 @@ def create_chart(request,id):
                     description=request.POST.get("description")
                     x_column=request.POST.get("x_column")
                     y_column=request.POST.get("y_column")
-                    chart_obj=Chart.objects.create(dashboard=dashboard_obj.first(),chart_type=chart_type,title=title, description=description,x_column=x_column,y_column=y_column)
-                    print(chart_obj)
+                    chart_obj=Chart.objects.create(dashboard=dashboard_obj.first(),chart_type=chart_type[3:],title=title, description=description,x_column=x_column,y_column=y_column)
                     
-                    csv_file = CSVFile.objects.create(chart=chart_obj, file_path=csv_file)  
-                    print(csv_file.file_path)
+                    csv_file = CSVFile.objects.create(chart=chart_obj, file_path=csv_file)
 
                     messages.success(request,"Chart created successfully!")
                     return redirect(f"/dashboard/{id}")
@@ -117,7 +123,8 @@ def create_chart(request,id):
         else:
             messages.error(request,"Invalid Dashboard ID!")
             return redirect("index")
-    return None
+    messages.error(request, 'User not authenticated')
+    return redirect("login")
 
 @require_POST
 def update_chart(request,id):
@@ -126,14 +133,14 @@ def update_chart(request,id):
         chart_id=request.POST.get("chart_id")
         chart_obj=Chart.objects.filter(id=chart_id)
         if dashboard_obj.exists() and chart_obj.exists():
-            if dashboard_obj.user == request.user:
+            if dashboard_obj.first().user == request.user:
                 title=request.POST.get("title","")
                 if len("title") > 1:
                     chart_type=request.POST.get("chart_type")
                     description=request.POST.get("description")
                     x_column=request.POST.get("x_column")
                     y_column=request.POST.get("y_column")
-                    chart_obj.update(dashboard=dashboard_obj,chart_type=chart_type,title=title, description=description,x_column=x_column,y_column=y_column)
+                    chart_obj.update(dashboard=dashboard_obj.first(),chart_type=chart_type,title=title, description=description,x_column=x_column,y_column=y_column)
                     messages.success(request,"Chart updated successfully!")
                     return redirect(f"/dashboard/{id}")
                 else:
@@ -145,5 +152,21 @@ def update_chart(request,id):
         else:
             messages.error(request,"Invalid Dashboard ID or Chart ID")
             return redirect("index")
-    return None
+    messages.error(request, 'User not authenticated')
+    return redirect("login")
+
+@require_POST
+def delete_chart(request,id):
+    if request.user.is_authenticated:
+        chart_obj=Chart.objects.filter(id=id)
+        if chart_obj.exists():
+            chart_obj.delete()
+            messages.success(request,"Chart deleted!")
+            return redirect(f"/dashboard/{id}")
+        else:
+            messages.error(request,"Invalid Chart ID")
+            return redirect("index")
+    messages.error(request, 'User not authenticated')
+    return redirect("login")
+
     

@@ -1,5 +1,8 @@
 from django.db import models
 from .dashboard import Dashboard  # Import Dashboard model
+from .CSVfile import CSVFile, os
+from  insight_hub.utils.chart_utils import chart_function_map
+import pandas as pd
 
 class Chart(models.Model):
     # Define the choices for chart type
@@ -24,7 +27,31 @@ class Chart(models.Model):
     title = models.CharField(max_length=255, null=False)
     description = models.TextField(null=True, blank=True)
     x_column = models.CharField(max_length=100, null=False, default='default_x_column')
-    y_column =models.CharField(max_length=100, null=True, default='default_y_column')
+    y_column =models.CharField(max_length=100, null=True, default=None)
 
     def __str__(self):
         return f"Chart: {self.title} ({self.chart_type})"
+    
+    def get_chart_data(self):
+        try:
+            csv_file = self.csv_file.file_path
+        except CSVFile.DoesNotExist:
+            return {"error": "No CSV file attached to this chart."}
+
+        if not csv_file or not os.path.exists(csv_file.path):
+            return {"error": "CSV file not found."}
+
+        try:
+            df = pd.read_csv(csv_file.path)
+        except Exception as e:
+            return {"error": f"Error reading CSV: {str(e)}"}
+
+        chart_func = chart_function_map.get(self.chart_type)
+        if not chart_func:
+            return {"error": "Unsupported chart type."}
+
+        # Pass appropriate args
+        if self.chart_type == "pie":
+            return chart_func(df, self.y_column)
+        else:
+            return chart_func(df, self.x_column, self.y_column)
