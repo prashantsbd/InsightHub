@@ -141,7 +141,7 @@ SOCIALACCOUNT_PROVIDERS = {
     },
     'github': {
         'METHOD': 'oauth2',
-        'SCOPE': ['user'],
+        'SCOPE': ['user:email'],
         'APP': {
             'client_id': os.environ['GITHUB_CLIENT_ID'],
             'secret': os.environ['GITHUB_CLIENT_SECRET'],
