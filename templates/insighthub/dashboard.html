@@ -36,16 +36,25 @@
     >
         Create Chart
     </button>
+    <button 
+        class="bg-blue-600 text-white px-4 font-semibold py-2 rounded-lg shadow hover:bg-blue-700 transition"
+        data-bs-toggle="modal" 
+        data-bs-target="#editChartModal"
+    >
+        Edit Chart
+    </button>
     
 
     <div class="my-dashboard-container">
         <div class="boiler-box grid grid-cols-2 w-full gap-8 py-8">
             {% if dashboard.charts.exists %}
                 {% for chart in dashboard.charts.all %}
-                    <div class="flex flex-col justify-start h-screen space-y-3 items-start border-2 border-blue-200 rounded-xl p-6 shadow-lg shadow-xl shadow-blue-300/50 overflow-y-auto">
+                    <div class="flex flex-col justify-start h-96 space-y-3 items-start border-2 border-blue-200 rounded-xl p-6 shadow-lg shadow-xl shadow-blue-300/50">
                         <div class="top-column flex justify-between items-center w-full">
                             <div class="dash-info-left order-1 flex flex-col flex-grow space-y-4">
                                 <div class="dash-title text-xl text-blue-600 font-bold">{{ chart.title }}</div>
+                                <div class="chart-describe overflow-hidden text-ellipsis line-clamp-3 text-sky-600">{% if chart.description %}{{chart.description}}{%endif%}</div>
+                                {{chart.get_chart_data}}
                             </div>
                             <div class="dash-info-right order-2">
                                 <div class="function-group flex space-x-2">
@@ -68,10 +77,16 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="charts-all flex space-x-3">
-                            <div class="chart bg-blue-100 border-1 border-blue-100 rounded-xl px-2">{{ chart.chart_type }}</div>
-                        </div>
-                        <div class="chart-describe overflow-hidden text-ellipsis line-clamp-3 text-sky-600">{% if chart.description %}{{chart.description}}{%endif%}</div>
+                        {% comment %} <div class="charts-info flex">
+                            <div class="charts-head mr-4 font-semibold">Charts:</div>
+                            <div class="charts-all flex space-x-3">
+                                {% for chart in dashboard.charts.all %}
+                                    <div class="chart bg-blue-100 border-1 border-blue-100 rounded-xl px-2">{{ chart.chart_type }}</div>
+                                {% empty %}
+                                    <div class="text-gray-500">No charts available</div>
+                                {% endfor %}
+                            </div>
+                        </div> {% endcomment %}
                     </div>
                     <div class="modal fade" id="deleteChartModal-{{ chart.id }}" tabindex="-1" aria-labelledby="deleteChartModalLabel" aria-hidden="true">
                         <div class="modal-dialog modal-dialog-centered modal-sm">
@@ -85,7 +100,7 @@
                                         <div class="happen">You want to delete this chart?</div>
                                     </div>
                                     <div class="mt-6">
-                                        <form id="deleteChartForm-{{ chart.id }}" action="/delete_chart/{{ chart.id }}/" method="POST">
+                                        <form id="deleteChartForm-{{ chart.id }}" action="/delete_dashboard/{{ dashboard.id }}/" method="POST">
                                             {% csrf_token %}
                                             <!-- Hidden input to pass the dashboard ID -->
                                             <input type="hidden" name="dashboard_id" value="{{ dashboard.id }}">
@@ -110,14 +125,11 @@
                                     <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
                                 </div>
                                 <div class="modal-body">
-                                    <form class="edit-form" id="editDashboardForm-{{ chart.id }}" method="POST" action="/update_chart/{{ dashboard.id }}/">
+                                    <form id="editDashboardForm-{{ chart.id }}" method="POST" action="/update_chart/{{ dashboard.id }}/">
                                         {% csrf_token %}
-
-                                        <!-- Hidden input for chart_id -->
-                                        <input type="hidden" name="chart_id" value="{{ chart.id }}">
                                         <!-- Chart Type Selection -->
                                         <div class="mb-4">
-                                            <label for="chartType{{ chart.id }}" class="update-chart-type block text-sm font-semibold text-gray-700">Chart Type<span class="text-red-600">*</span></label>
+                                            <label for="chartType" class="block text-sm font-semibold text-gray-700">Chart Type<span class="text-red-600">*</span></label>
                                             <select
                                                 id="update-chartType"
                                                 class="mt-1 block w-full rounded-md border border-blue-200 px-3 py-2 shadow-sm focus:ring-blue-400 focus:border-blue-400"
@@ -134,14 +146,16 @@
                                         </div>
 
                                         <!-- Column Selections -->
-                                        <div id="xColumnDiv{{ chart.id }}" class="mb-4" style="display: none;">
+                                        <div id="xColumnDiv" class="mb-4" style="display: none;">
                                             <label for="xColumn" class="block text-sm font-semibold text-gray-700">Select X Column<span class="text-red-600">*</span></label>
                                             <select id="xColumn" class="mt-1 block w-full rounded-md border border-blue-200 px-3 py-2 shadow-sm focus:ring-blue-400 focus:border-blue-400" required>
-                                                <!-- Options will be populated dynamically -->
+                                                {%for i in chart.get_chart_options %}
+                                                <option value="{{i}}">{{i}}</option>
+                                                {%endfor%}
                                             </select>
                                         </div>
 
-                                        <div id="yColumnDiv{{ chart.id }}" class="mb-4" style="display: none;">
+                                        <div id="yColumnDiv" class="mb-4" style="display: none;">
                                             <label for="yColumn" class="block text-sm font-semibold text-gray-700">Select Y Column<span class="text-red-600">*</span></label>
                                             <select id="yColumn" class="mt-1 block w-full rounded-md border border-blue-200 px-3 py-2 shadow-sm focus:ring-blue-400 focus:border-blue-400">
                                                 <!-- Options will be populated dynamically -->
@@ -295,19 +309,21 @@
         // Wait for the DOM to be fully loaded before running the function
         document.addEventListener('DOMContentLoaded', function() {
             // Handle chart type change
-            function handleChartTypeChange(chartID = '') {
-                const chartType = document.getElementById(`chartType${chartID}`).value;
+            function handleChartTypeChange() {
+                const chartType = document.getElementById("chartType").value;
 
                 // Split the value into chart type and chart kind
                 const [type, chart] = chartType.split('-');
 
                 // Handle chart selection
                 if (type === '1D') {
-                    document.getElementById(`xColumnDiv${chartID}`).style.display = "block";
-                    document.getElementById(`yColumnDiv${chartID}`).style.display = "none"; // Hide yColumn for 1D chart
+                    document.getElementById("xColumnDiv").style.display = "block";
+                    document.getElementById("yColumnDiv").style.display = "none"; // Hide yColumn for 1D chart
+                    console.log(`Selected 1D chart type: ${chart}`);
                 } else if (type === '2D') {
-                    document.getElementById(`xColumnDiv${chartID}`).style.display = "block";
-                    document.getElementById(`yColumnDiv${chartID}`).style.display = "block"; // Show yColumn for 2D chart
+                    document.getElementById("xColumnDiv").style.display = "block";
+                    document.getElementById("yColumnDiv").style.display = "block"; // Show yColumn for 2D chart
+                    console.log(`Selected 2D chart type: ${chart}`);
                 }
             }
 
