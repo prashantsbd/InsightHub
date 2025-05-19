@@ -11,9 +11,9 @@ class Chart(models.Model):
     PIE = 'pie'
     
     CHART_TYPE_CHOICES = [
-        (LINE, 'Line'),
-        (BAR, 'Bar'),
-        (PIE, 'Pie'),
+        (LINE, 'LineChart'),
+        (BAR, 'BarChart'),
+        (PIE, 'PieChart'),
     ]
 
     dashboard = models.ForeignKey(Dashboard, on_delete=models.CASCADE, null=False, related_name="charts")  # Many-to-One with Dashboard
@@ -33,7 +33,6 @@ class Chart(models.Model):
         return f"Chart: {self.title} ({self.chart_type})"
     
     def get_chart_data(self):
-        print(self.chart_type)
         try:
             csv_file = self.csv_file.file_path
         except CSVFile.DoesNotExist:
@@ -48,6 +47,7 @@ class Chart(models.Model):
             return {"error": f"Error reading CSV: {str(e)}"}
 
         chart_func = chart_function_map.get(self.chart_type)
+        print(self.chart_type)
         if not chart_func:
             return {"error": "Unsupported chart type."}
 

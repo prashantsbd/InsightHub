@@ -25,7 +25,7 @@ def generate_pie_chart(df, y_column):
 
 # Chart type → function map
 chart_function_map = {
-    "line": generate_line_chart,
-    "bar": generate_bar_chart,
+    "LineChart": generate_line_chart,
+    "BarChart": generate_bar_chart,
     "PieChart": generate_pie_chart,
 }
