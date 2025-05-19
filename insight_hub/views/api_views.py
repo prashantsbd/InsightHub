@@ -11,20 +11,22 @@ from insight_hub.utils.csv_analyzer import analyze_csv
 @require_POST
 def upload_csv(request):
     if request.user.is_authenticated:
-        files=request.FILES.get("main_file")
-        if files:
+        file=request.FILES.get("main_file")
+        if file:
+            if not file.name.lower().endswith('.csv'):
+                return JsonResponse({"success": False, "message": "Only .csv files are allowed!"})
             with tempfile.NamedTemporaryFile(delete=False, suffix='.csv') as tmp_file:
-                for chunk in files.chunks():
+                for chunk in file.chunks():
                     tmp_file.write(chunk)
                 temp_file_path = tmp_file.name
 
             analysis_result = analyze_csv(temp_file_path)
             os.unlink(temp_file_path)
-            return  JsonResponse({"user":True,"data":analysis_result})
+            return  JsonResponse({"success":True,"data":analysis_result})
         else:
-            return  JsonResponse({"user":False,"message":"File not uploaded!"})
+            return  JsonResponse({"success":False,"message":"File not uploaded!"})
     else:
-        return  JsonResponse({"user":False})
+        return  JsonResponse({"success":False})
 
 @require_POST
 def create_dashboard(request):

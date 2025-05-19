@@ -17,6 +17,7 @@ def index(request):
 def dashboard(request, id):
     dashboard_obj = get_object_or_404(Dashboard, id=id)
     if dashboard_obj.is_public:
+        # for in
         return render(request,'insighthub/dashboard.html',{"dashboard":dashboard_obj})
     elif request.user.is_authenticated:
         if request.user == dashboard_obj.user or request.user in dashboard_obj.allowed_users.all():
