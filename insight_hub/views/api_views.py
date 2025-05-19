@@ -1,17 +1,28 @@
 from django.http import JsonResponse
 from django.contrib.auth.models import User
 from django.views.decorators.csrf import csrf_exempt
-import json
+import json, tempfile, os
 from django.views.decorators.http import require_POST
 from insight_hub.models import Dashboard
 from django.contrib import messages
 from insight_hub.utils.for_qr import generate_dashboard_qr
+from insight_hub.utils.csv_analyzer import analyze_csv
 
 @require_POST
 def upload_csv(request):
     if request.user.is_authenticated:
         files=request.FILES.get("main_file")
-        return  JsonResponse({"user":True})
+        if files:
+            with tempfile.NamedTemporaryFile(delete=False, suffix='.csv') as tmp_file:
+                for chunk in files.chunks():
+                    tmp_file.write(chunk)
+                temp_file_path = tmp_file.name
+
+            analysis_result = analyze_csv(temp_file_path)
+            os.unlink(temp_file_path)
+            return  JsonResponse({"user":True,"data":analysis_result})
+        else:
+            return  JsonResponse({"user":False,"message":"File not uploaded!"})
     else:
         return  JsonResponse({"user":False})
 
