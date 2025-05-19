@@ -42,7 +42,7 @@
                         <div class="top-column flex justify-between items-center w-full">
                             <div class="dash-info-left order-1 flex-grow">
                                 <div class="dash-title text-xl text-blue-600 font-bold">{{ dashboard.title }}</div>
-                                <div class="dash-status text-sky-600">Status: {{ 'Public' if dashboard.is_public else 'Private' }}</div>
+                                <div class="dash-status text-sky-600">Status: {% if dashboard.is_public%} 'Public' {%else%} 'Private' {%endif%}</div>
                             </div>
                             <div class="dash-info-right order-2">
                                 <div class="function-group flex space-x-2">
@@ -75,7 +75,7 @@
                         <div class="charts-info flex">
                             <div class="charts-head mr-4 font-semibold">Charts:</div>
                             <div class="charts-all flex space-x-3">
-                                {% for chart in dashboard.charts %}
+                                {% for chart in dashboard.charts.all %}
                                     <div class="chart bg-blue-100 border-1 border-blue-100 rounded-xl px-2">{{ chart.chart_type }}</div>
                                 {% empty %}
                                     <div class="text-gray-500">No charts available</div>
@@ -83,7 +83,8 @@
                             </div>
                         </div>
                         <div class="description flex-grow overflow-hidden text-ellipsis line-clamp-3 text-slate-600">
-                            {{ dashboard.description if dashboard.description else '' }}    
+                            {% if dashboard.description %}{{dashboard.description}}{%endif%}
+                            
                         </div>
                         <div class="flex justify-end w-full">
                             <form action="" method="get">
@@ -172,7 +173,7 @@
                                                 class="mt-1 block w-full rounded-md border border-blue-200 px-3 py-2 shadow-sm focus:ring-blue-400 focus:border-blue-400"
                                                 placeholder="Enter dashboard description"
                                             >
-                                                {{ dashboard.description if dashboard.description else '' }}
+                                                                            {% if dashboard.description %}{{dashboard.description}}{%endif%}
                                             </textarea>
                                         </div>
                                         <div class="mt-4 flex items-center space-x-3">
@@ -190,7 +191,8 @@
                                             >
                                                 <span
                                                     class="toggle-ball block w-5 h-5 bg-white rounded-full shadow transform transition-all duration-300"
-                                                    style="transform: translateX({{ '100%' if dashboard.is_public else '0%' }});"
+                                                    style="transform: translateX({%if dashboard.is_public %}'100%'{%else%}'0%'{%endif%});"
+
                                                 ></span>
                                             </label>
                                         </div>

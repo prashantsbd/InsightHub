@@ -27,6 +27,7 @@ def dashboard(request, id):
         else:
             return HttpResponseForbidden("You're not allowed to view this private dashboard.")
     else:
+        request.session['dashboard_id'] = str(dashboard_obj.id)
         redirect_url = f"/login/?dashboard={dashboard_obj.id}"
         messages.error(request, 'This dashboard is private. Please login to view.')
         return redirect(redirect_url)
