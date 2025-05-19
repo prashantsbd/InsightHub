@@ -1,11 +1,10 @@
 from django.shortcuts import render, get_object_or_404
-from django.http import HttpResponse, HttpResponseForbidden
-from django.contrib.auth import authenticate
-from insight_hub.models import Dashboard
-from insight_hub.utils.for_qr import generate_dashboard_qr
+from django.http import HttpResponseForbidden
+from insight_hub.models import Dashboard, Chart, CSVFile
 from django.shortcuts import redirect
 from django.urls import reverse
 from django.contrib import messages
+from django.views.decorators.http import require_POST
 
 # Create your views here.
 def index(request):
@@ -85,3 +84,67 @@ def update_dashboard(request,id):
     else:
         messages.error(request, 'User not authenticated')
         return redirect("login")
+
+@require_POST
+def create_chart(request,id):
+    if request.user.is_authenticated:
+        dashboard_obj=Dashboard.objects.filter(id=id)
+        if dashboard_obj.exists():
+            if dashboard_obj.user == request.user:
+                csv_file=request.FILES.get("main_file")
+                title=request.POST.get("title","")
+                if csv_file and len("title") > 1 :
+                    #FOR CHART MODEL
+                    chart_type=request.POST.get("chart_type")
+                    description=request.POST.get("description")
+                    x_column=request.POST.get("x_column")
+                    y_column=request.POST.get("y_column")
+                    chart_obj=Chart.objects.create(dashboard=dashboard_obj,chart_type=chart_type,title=title, description=description,x_column=x_column,y_column=y_column)
+                    print(chart_obj)
+
+                    #FOR CSV MODEL
+                    
+                    csv_file = CSVFile.objects.create(chart=chart_obj, file_path=csv_file)  
+                    print(csv_file.file_path)
+
+                    messages.success(request,"Chart created successfully!")
+                    return redirect(f"/dashboard/{id}")
+                else:
+                    messages.error(request,"Invalid data provided")
+                    return redirect("index")
+            else:
+                messages.error(request,"Only dashboard owner can create charts!")
+                return redirect(f"/dashboard/{id}")
+        else:
+            messages.error(request,"Invalid Dashboard ID!")
+            return redirect("index")
+    return None
+
+@require_POST
+def update_chart(request,id):
+    if request.user.is_authenticated:
+        dashboard_obj=Dashboard.objects.filter(id=id)
+        chart_id=request.POST.get("chart_id")
+        chart_obj=Chart.objects.filter(id=chart_id)
+        if dashboard_obj.exists() and chart_obj.exists():
+            if dashboard_obj.user == request.user:
+                title=request.POST.get("title","")
+                if len("title") > 1:
+                    chart_type=request.POST.get("chart_type")
+                    description=request.POST.get("description")
+                    x_column=request.POST.get("x_column")
+                    y_column=request.POST.get("y_column")
+                    chart_obj.update(dashboard=dashboard_obj,chart_type=chart_type,title=title, description=description,x_column=x_column,y_column=y_column)
+                    messages.success(request,"Chart updated successfully!")
+                    return redirect(f"/dashboard/{id}")
+                else:
+                    messages.error(request,"Title can't be empty")
+                    return redirect("index")
+            else:
+                messages.error(request,"Only dashboard owner can update charts!")
+                return redirect(f"/dashboard/{id}")
+        else:
+            messages.error(request,"Invalid Dashboard ID or Chart ID")
+            return redirect("index")
+    return None
+    
