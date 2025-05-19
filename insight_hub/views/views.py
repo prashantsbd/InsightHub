@@ -91,9 +91,8 @@ def create_chart(request,id):
     if request.user.is_authenticated:
         dashboard_obj=Dashboard.objects.filter(id=id)
         if dashboard_obj.exists():
-            if dashboard_obj.user == request.user:
+            if dashboard_obj.first().user == request.user:
                 csv_file=request.FILES.get("main_file")
-                print(csv_file)
                 title=request.POST.get("title","")
                 if csv_file and len("title") > 1 :
                     #FOR CHART MODEL
@@ -101,7 +100,7 @@ def create_chart(request,id):
                     description=request.POST.get("description")
                     x_column=request.POST.get("x_column")
                     y_column=request.POST.get("y_column")
-                    chart_obj=Chart.objects.create(dashboard=dashboard_obj,chart_type=chart_type,title=title, description=description,x_column=x_column,y_column=y_column)
+                    chart_obj=Chart.objects.create(dashboard=dashboard_obj.first(),chart_type=chart_type,title=title, description=description,x_column=x_column,y_column=y_column)
                     print(chart_obj)
                     
                     csv_file = CSVFile.objects.create(chart=chart_obj, file_path=csv_file)  

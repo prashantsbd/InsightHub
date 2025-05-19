@@ -52,7 +52,7 @@
                     <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <form id="createChartForm" method="POST" action="/create_chart/{{ dashboard.id }}/">
+                    <form id="createChartForm" method="POST" action="/create_chart/{{ dashboard.id }}/" enctype="multipart/form-data" >
                         {% csrf_token %}
                         <!-- File Upload -->
                         <div class="mb-4">
