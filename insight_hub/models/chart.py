@@ -27,4 +27,4 @@ class Chart(models.Model):
     y_column =models.CharField(max_length=100, null=True, default='default_y_column')
 
     def __str__(self):
-        return f"Chart: {self.title} ({self.chart_type.name})"
+        return f"Chart: {self.title} ({self.chart_type})"

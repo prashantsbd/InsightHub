@@ -101,8 +101,6 @@ def create_chart(request,id):
                     y_column=request.POST.get("y_column")
                     chart_obj=Chart.objects.create(dashboard=dashboard_obj,chart_type=chart_type,title=title, description=description,x_column=x_column,y_column=y_column)
                     print(chart_obj)
-
-                    #FOR CSV MODEL
                     
                     csv_file = CSVFile.objects.create(chart=chart_obj, file_path=csv_file)  
                     print(csv_file.file_path)
