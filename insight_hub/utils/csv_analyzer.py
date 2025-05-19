@@ -71,7 +71,7 @@ def analyze_csv(file_path):
     except Exception as e:
         return {"error": str(e)}
 
-file_path = os. path.join(BASE_DIR,"test_datas/monthly_sales_data.csv")
+file_path = os. path.join(BASE_DIR,"test_datas/test2.csv")
 data_summary = analyze_csv(file_path)
 
 with open('test_datas/test1.json', 'w') as f:

@@ -19,12 +19,10 @@ def index(request):
 def dashboard(request, id):
     dashboard_obj = get_object_or_404(Dashboard, id=id)
     if dashboard_obj.is_public:
-        return HttpResponse(f"Public Dashboard: {dashboard_obj.title}")
+        return render(request,'insighthub/dashboard.html',{"dashboard":dashboard_obj})
     elif request.user.is_authenticated:
-        if request.user == dashboard_obj.user:
-            return HttpResponse(f"Private Dashboard for {dashboard_obj.user.username}: {dashboard_obj.title}")
-        elif request.user in dashboard_obj.allowed_users.all():
-            return HttpResponse(f"Private Dashboard of {dashboard_obj.user.username}: {dashboard_obj.title}. You are viewing as an invitation.")
+        if request.user == dashboard_obj.user or request.user in dashboard_obj.allowed_users.all():
+            return render(request,'insighthub/dashboard.html',{"dashboard":dashboard_obj})      
         else:
             return HttpResponseForbidden("You're not allowed to view this private dashboard.")
     else:
