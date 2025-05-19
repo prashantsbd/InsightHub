@@ -115,7 +115,7 @@
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
-                    window.location.href = 'index'; // Display success message
+                    window.location.href = data.redirect_url;
                 } else {
                     alert(data.error); // Display error message
                 }

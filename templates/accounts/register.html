@@ -225,8 +225,8 @@
                 })
                 .then(response => response.json())
                 .then(data => {
-                    if (data.message) {
-                        alert(data.message); // Display success message
+                    if (data.success) {
+                        window.location.href = data.redirect_url;
                     } else {
                         alert(data.error); // Display error message
                     }
