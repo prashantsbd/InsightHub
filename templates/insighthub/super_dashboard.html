@@ -34,6 +34,39 @@
     >
         Create Dashboard
     </button>
+    <div class="my-dashboard-container">
+        <div class="boiler-box grid grid-cols-2 w-full gap-6 py-8 h-96">
+            <div class="business flex flex-col justify-start space-y-3 items-start border-2 border-blue-200 rounded-xl p-6 shadow-lg shadow-xl shadow-blue-300/50">
+                <div class="top-column flex justify-between items-center w-full">
+                    <div class="dash-info-left order-1 flex-grow">
+                        <div class="dash-title text-xl text-blue-600 font-bold">Dashboard title</div>
+                        <div class="dash-status text-sky-600">Status: Public</div>
+                    </div>
+                    <div class="dash-info-right order-2">
+                        <div class="function-group">
+                            <div class="dash-QR bg-blue-600 text-white text-sm font-semibold px-3 py-0.5 border-1 border-blue-600 rounded-lg">QR</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="charts-info flex">
+                    <div class="charts-head mr-4 font-semibold">Charts:</div>
+                    <div class="charts-all flex space-x-3">
+                        <div class="chart bg-blue-100 border-1 border-blue-100 rounded-xl px-2">PieChart</div>
+                        <div class="chart bg-blue-100 border-1 border-blue-100 rounded-xl px-2">Histogram</div>
+                        <div class="chart bg-blue-100 border-1 border-blue-100 rounded-xl px-2">Bars</div>
+                    </div>
+                </div>
+                <div class="description flex-grow overflow-hidden text-ellipsis line-clamp-3 text-slate-600">
+                    Our patner since 2010, Every quarter they elevated their growth and sales funnel with the insights they got over their data using our software, someone behind their low churn rate is just "INSIGHT HUB"
+                </div>
+                <div class="flex justify-end w-full">
+                    <div class="see-more cursor-pointer font-semibold text-blue-600 underline decoration-dashed">
+                        See More &gt;&gt;&gt;
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
     <div class="modal fade" id="createDashboardModal" tabindex="-1" aria-labelledby="createDashboardModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-scrollable">
             <div class="modal-content">
