@@ -6,6 +6,6 @@ from django.contrib.auth import authenticate
 def dashboard(request):
     if request.user.is_authenticated:
         print(request.user.username)
-        return HttpResponse(f"WELCOME TO DASHBOARD \t USER: {request.user.username}")
+        return render(request,'insighthub/super_dashboard.html')
     else:
-        return HttpResponse(f"WELCOME TO DASHBOARD BUT YOU ARE NOT AUTHENTICATED!")
+        return render(request,'insighthub/landing.html')
