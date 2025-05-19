@@ -4,6 +4,7 @@ from django.views.decorators.csrf import csrf_exempt
 import json
 from django.views.decorators.http import require_POST
 from insight_hub.models import Dashboard
+from django.forms.models import model_to_dict
 
 @require_POST
 def upload_csv(request):
@@ -20,9 +21,12 @@ def create_dashboard(request):
         user=request.user
         data = json.loads(request.body)
         title=data.get("title")
-        description=data.get("description")
-        is_public=data.get("is_public")
-        dashboard=Dashboard.objects.create(user=user,title=title,description=description,is_public=is_public)
-        return JsonResponse({"success":True,"message":"Dashboard Created Successfully","dashboard_title":dashboard.title})
+        if title:
+            description=data.get("description")
+            is_public=data.get("is_public")
+            dashboard_obj=Dashboard.objects.create(user=user,title=title,description=description,is_public=is_public)
+            return JsonResponse({"success":True,"message":"Dashboard created successfully","redirect_url" : f"/dashboard/{dashboard_obj.id}" })
+        else:
+            return JsonResponse({"success":False,"message":"Title can't be empty!"})
     else:
         return JsonResponse({"success":False,"message":"User not authenticated!"})
