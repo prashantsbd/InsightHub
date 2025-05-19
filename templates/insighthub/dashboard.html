@@ -53,14 +53,14 @@
                         <div class="top-column flex justify-between items-center w-full">
                             <div class="dash-info-left order-1 flex flex-col flex-grow space-y-4">
                                 <div class="dash-title text-xl text-blue-600 font-bold">{{ chart.title }}</div>
-                                <div class="chart-describe overflow-hidden text-ellipsis line-clamp-3 text-sky-600">{% if chart.description %}{{chart.description}}{%endif%}}</div>
+                                <div class="chart-describe overflow-hidden text-ellipsis line-clamp-3 text-sky-600">{% if chart.description %}{{chart.description}}{%endif%}</div>
                             </div>
                             <div class="dash-info-right order-2">
                                 <div class="function-group flex space-x-2">
                                     <button 
                                         class="dash-edit flex items-center cursor-pointer bg-amber-600 text-white text-sm font-semibold px-3 py-0.5 border-1 border-amber-600 rounded-lg"
                                         data-bs-toggle="modal" 
-                                        data-bs-target="#editDashboardModal-{{ chart.id }}"
+                                        data-bs-target="#editChartModal-{{ chart.id }}"
                                         data-id="{{ chart.id }}"
                                     >
                                         <i class="fa-solid fa-pen-to-square"></i>
@@ -68,7 +68,7 @@
                                     <button 
                                         class="dash-delete flex items-center cursor-pointer bg-red-600 text-white text-sm font-semibold px-3 py-0.5 border-1 border-red-600 rounded-lg"
                                         data-bs-toggle="modal" 
-                                        data-bs-target="#deleteDashboardModal-{{ chart.id }}"
+                                        data-bs-target="#deleteChartModal-{{ chart.id }}"
                                         data-id="{{ chart.id }}"
                                     >
                                         <i class="fa-solid fa-trash"></i>
@@ -86,19 +86,8 @@
                                 {% endfor %}
                             </div>
                         </div> {% endcomment %}
-                        <div class="description flex-grow overflow-hidden text-ellipsis line-clamp-3 text-slate-600">
-                            {% if dashboard.description %}{{dashboard.description}}{%endif%}
-                            
-                        </div>
-                        <div class="flex justify-end w-full">
-                            <form action="/dashboard/{{ dashboard.id }}" method="get">
-                                <button type="submit" class="see-more cursor-pointer font-semibold text-blue-600 underline decoration-dashed">
-                                    See More &gt;&gt;&gt;
-                                </button>
-                            </form>
-                        </div>
                     </div>
-                    <div class="modal fade" id="deleteDashboardModal-{{ chart.id }}" tabindex="-1" aria-labelledby="deleteDashboardModalLabel" aria-hidden="true">
+                    <div class="modal fade" id="deleteChartModal-{{ chart.id }}" tabindex="-1" aria-labelledby="deleteChartModalLabel" aria-hidden="true">
                         <div class="modal-dialog modal-dialog-centered modal-sm">
                             <div class="modal-content">
                                 <div class="modal-body">
@@ -107,10 +96,10 @@
                                             <div class="ask text-xl font-semibold flex flex-grow">Are you sure?</div>
                                             <button type="button" class="btn-close focus:shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
                                         </div>
-                                        <div class="happen">You want to delete this dashboard?</div>
+                                        <div class="happen">You want to delete this chart?</div>
                                     </div>
                                     <div class="mt-6">
-                                        <form id="deleteDashboardForm-{{ chart.id }}" action="/delete_dashboard/{{ dashboard.id }}/" method="POST">
+                                        <form id="deleteChartForm-{{ chart.id }}" action="/delete_dashboard/{{ dashboard.id }}/" method="POST">
                                             {% csrf_token %}
                                             <!-- Hidden input to pass the dashboard ID -->
                                             <input type="hidden" name="dashboard_id" value="{{ dashboard.id }}">
@@ -127,7 +116,7 @@
                             </div>
                         </div>
                     </div>
-                    {% comment %} <div class="modal fade" id="editChartModal-{{ chart.id }}" tabindex="-1" aria-labelledby="editChartModalLabel" aria-hidden="true">
+                    <div class="modal fade" id="editChartModal-{{ chart.id }}" tabindex="-1" aria-labelledby="editChartModalLabel" aria-hidden="true">
                         <div class="modal-dialog modal-dialog-scrollable modal-lg">
                             <div class="modal-content">
                                 <div class="modal-header">
@@ -147,11 +136,11 @@
                                                 required
                                             >
                                                 <option value="">Select Chart Type</option>
-                                                <!-- Display chart options with value format 1D-PieChart, 1D-BarChart, etc. -->
-                                                <option value="1D-PieChart">Pie Chart (1D)</option>
-                                                <option value="1D-BarChart">Bar Chart (1D)</option>
-                                                <option value="2D-Scatter">Scatter Chart (2D)</option>
-                                                <option value="2D-Line">Line Chart (2D)</option>
+                                                <!-- Check chart.chart_type and select the correct option -->
+                                                <option value="1D-PieChart" {% if chart.chart_type == "PieChart" %}selected{% endif %}>Pie Chart (1D)</option>
+                                                <option value="1D-BarChart" {% if chart.chart_type == "BarChart" %}selected{% endif %}>Bar Chart (1D)</option>
+                                                <option value="2D-Scatter" {% if chart.chart_type == "Scatter" %}selected{% endif %}>Scatter Chart (2D)</option>
+                                                <option value="2D-Line" {% if chart.chart_type == "Line" %}selected{% endif %}>Line Chart (2D)</option>
                                             </select>
                                         </div>
 
@@ -179,6 +168,7 @@
                                                 required
                                                 class="mt-1 block w-full rounded-md border border-blue-200 px-3 py-2 shadow-sm focus:ring-blue-400 focus:border-blue-400"
                                                 placeholder="Enter chart title"
+                                                value={{ chart.title }}
                                             />
                                         </div>
 
@@ -188,7 +178,7 @@
                                                 id="description"
                                                 class="mt-1 block w-full rounded-md border border-blue-200 px-3 py-2 shadow-sm focus:ring-blue-400 focus:border-blue-400"
                                                 placeholder="Enter chart description"
-                                            ></textarea>
+                                            >{% if chart.description %}{{chart.description}}{%endif%}</textarea>
                                         </div>
 
                                         <!-- Submit Button -->
@@ -204,7 +194,7 @@
                                 </div>
                             </div>
                         </div>
-                    </div> {% endcomment %}
+                    </div>
                 {% empty %}
                     <p>No charts available.</p>
                 {% endfor %}
