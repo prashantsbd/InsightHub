@@ -35,7 +35,6 @@
     </div>
 
 
-    {% block scripts %}
     <!-- Optionally, add page-specific JS here -->
         <script src="https://cdn.tailwindcss.com"></script>
         <script src="https://cdn.jsdelivr.net/npm/alpinejs@2.8.2/dist/alpine.min.js" defer></script> 
@@ -64,6 +63,7 @@
                 {% endfor %}
             });
         </script>
+    {% block scripts %}
     {% endblock %}
 </body>
 </html>
