@@ -11,10 +11,12 @@ from insight_hub.utils.csv_analyzer import analyze_csv
 @require_POST
 def upload_csv(request):
     if request.user.is_authenticated:
-        files=request.FILES.get("main_file")
-        if files:
+        file=request.FILES.get("main_file")
+        if file:
+            if not file.name.lower().endswith('.csv'):
+                return JsonResponse({"user": False, "message": "Only .csv files are allowed!"})
             with tempfile.NamedTemporaryFile(delete=False, suffix='.csv') as tmp_file:
-                for chunk in files.chunks():
+                for chunk in file.chunks():
                     tmp_file.write(chunk)
                 temp_file_path = tmp_file.name
 
