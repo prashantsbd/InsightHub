@@ -123,7 +123,7 @@ SOCIALACCOUNT_AUTO_SIGNUP = True
 ACCOUNT_EMAIL_VERIFICATION = "none"
 ACCOUNT_LOGIN_METHODS = {'username'}
 ACCOUNT_SIGNUP_FIELDS = ['username*','email']
-# SOCIALACCOUNT_ADAPTER = 'allauth.socialaccount.adapter.DefaultSocialAccountAdapter'
+# SOCIAL_AUTH_FIELDS_STORED_IN_SESSION = ['dashboard'] 
 
 SOCIALACCOUNT_PROVIDERS = {
     'google': {

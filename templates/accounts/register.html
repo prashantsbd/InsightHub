@@ -140,6 +140,9 @@
 
 {% block scripts %}
     <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const dashboard = urlParams.get('dashboard');
+
         document.addEventListener("DOMContentLoaded", function() {
             const form = document.getElementById("registration-form");
             const passwordInput = document.getElementById('password');
@@ -212,6 +215,7 @@
                     email: email,
                     username: username,
                     password: password,
+                    dashboard:dashboard
                 };
 
                 // Send the data to the API using fetch

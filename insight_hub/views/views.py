@@ -9,26 +9,24 @@ from django.contrib import messages
 # Create your views here.
 def index(request):
     if request.user.is_authenticated:
-        return render(request,'insighthub/super_dashboard.html')
+        dashboards=Dashboard.objects.filter(user=request.user)
+        print(dashboards)
+        return render(request,'insighthub/super_dashboard.html',{'all_dashboard':dashboards})
     else:
         return render(request,'insighthub/landing.html')
     
 def dashboard(request, id):
-    # full_url=request.build_absolute_uri()
-    # ok= generate_dashboard_qr(full_url,id)
-    # print(ok)
     dashboard_obj = get_object_or_404(Dashboard, id=id)
     if dashboard_obj.is_public:
         return HttpResponse(f"Public Dashboard: {dashboard_obj.title}")
     elif request.user.is_authenticated:
         if request.user == dashboard_obj.user:
-            return HttpResponse(f"Private Dashboard for {request.user.username}: {dashboard_obj.title}")
+            return HttpResponse(f"Private Dashboard for {dashboard_obj.user.username}: {dashboard_obj.title}")
         elif request.user in dashboard_obj.allowed_users.all():
-            return HttpResponse(f"Private Dashboard of {request.user.username}: {dashboard_obj.title}. You are viewing as an invitation.")
+            return HttpResponse(f"Private Dashboard of {dashboard_obj.user.username}: {dashboard_obj.title}. You are viewing as an invitation.")
         else:
             return HttpResponseForbidden("You're not allowed to view this private dashboard.")
     else:
-        redirect_url = f"/login/?dashboard={dashboard_obj.id}"  
+        redirect_url = f"/login/?dashboard={dashboard_obj.id}"
         messages.error(request, 'This dashboard is private. Please login to view.')
         return redirect(redirect_url)
-

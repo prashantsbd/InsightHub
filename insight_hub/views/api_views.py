@@ -27,6 +27,6 @@ def create_dashboard(request):
             messages.success(request, 'Dashboard created successfully!')
             return JsonResponse({"success":True,"message":"Dashboard created successfully","redirect_url" : f"/dashboard/{dashboard_obj.id}" })
         else:
-            return JsonResponse({"success":False,"message":"Title can't be empty!"})
+            return JsonResponse({"success":False,"error":"Title can't be empty!"})
     else:
-        return JsonResponse({"success":False,"message":"User not authenticated!"})
+        return JsonResponse({"success":False,"error":"User not authenticated!"})

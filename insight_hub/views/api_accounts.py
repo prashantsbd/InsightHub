@@ -21,7 +21,7 @@ def register_api(request):
         dashboard_id=data.get('dashboard')
 
         if User.objects.filter(username=username).exists():
-            return JsonResponse({"success": False, "message": "Username already taken."}, status=400)
+            return JsonResponse({"success": False, "error": "Username already taken."}, status=400)
 
         user = User.objects.create_user(username=username, password=password,
                                         first_name=fname, last_name=lname, email=email)
@@ -50,7 +50,7 @@ def register_api(request):
         })
     except Exception as e:
         print("HIIII")
-        return JsonResponse({"success": False, "message": str(e)}, status=500)
+        return JsonResponse({"success": False, "error": str(e)}, status=500)
 
 @require_POST
 def login_api(request):
@@ -61,7 +61,7 @@ def login_api(request):
         dashboard_id=data.get('dashboard')
 
         if not username or not password:
-            return JsonResponse({"success": False,'message': 'Username and password required'}, status=400)
+            return JsonResponse({"success": False,'error': 'Username and password required'}, status=400)
 
         user = authenticate(request, username=username, password=password)
 
@@ -90,7 +90,7 @@ def login_api(request):
                 "redirect_url": reverse("index")
             })
         else:
-            return JsonResponse({"success": False,'message': 'Invalid credentials'}, status=401)
+            return JsonResponse({"success": False,'error': 'Invalid credentials'}, status=401)
 
     except json.JSONDecodeError:
-        return JsonResponse({"success": False,'message': 'Invalid JSON'}, status=400)
+        return JsonResponse({"success": False,'error': 'Invalid JSON'}, status=400)
