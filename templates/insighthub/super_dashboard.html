@@ -159,6 +159,7 @@
                                             <label class="block text-sm font-semibold text-gray-700">Title<span class="text-red-600">*</span></label>
                                             <input
                                                 id="title"
+                                                name="title"
                                                 type="text"
                                                 required
                                                 class="mt-1 block w-full rounded-md border border-blue-200 px-3 py-2 shadow-sm focus:ring-blue-400 focus:border-blue-400"
@@ -170,6 +171,7 @@
                                             <label class="block text-sm font-semibold text-gray-700">Description</label>
                                             <textarea
                                                 id="description"
+                                                name="description"
                                                 class="mt-1 block w-full rounded-md border border-blue-200 px-3 py-2 shadow-sm focus:ring-blue-400 focus:border-blue-400"
                                                 placeholder="Enter dashboard description"
                                             >
@@ -181,6 +183,7 @@
                                             <input
                                                 type="checkbox"
                                                 id="is_public"
+                                                name="is_public"
                                                 class="toggle-checkbox hidden"
                                                 data-toggle="true"
                                                 {% if dashboard.is_public %} checked {% endif %} 
