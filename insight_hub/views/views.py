@@ -165,7 +165,7 @@ def delete_chart(request,id):
         if chart_obj.exists():
             chart_obj.delete()
             messages.success(request,"Chart deleted!")
-            return redirect(f"/dashboard/{id}")
+            return redirect(f"/dashboard/{dashboard_id}")
         else:
             messages.error(request,"Invalid Chart ID")
             return redirect("index")
