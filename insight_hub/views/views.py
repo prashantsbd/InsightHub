@@ -14,9 +14,9 @@ def index(request):
         return render(request,'insighthub/landing.html')
     
 def dashboard(request, id):
-    full_url=request.build_absolute_uri()
-    ok= generate_dashboard_qr(full_url,id)
-    print(ok)
+    # full_url=request.build_absolute_uri()
+    # ok= generate_dashboard_qr(full_url,id)
+    # print(ok)
     dashboard_obj = get_object_or_404(Dashboard, id=id)
     if dashboard_obj.is_public:
         return HttpResponse(f"Public Dashboard: {dashboard_obj.title}")
@@ -26,7 +26,7 @@ def dashboard(request, id):
         elif request.user in dashboard_obj.allowed_users.all():
             return HttpResponse(f"Private Dashboard of {request.user.username}: {dashboard_obj.title}. You are viewing as an invitation.")
         else:
-            return HttpResponseForbidden("❌ You're not allowed to view this private dashboard.")
+            return HttpResponseForbidden("You're not allowed to view this private dashboard.")
     else:
         redirect_url = f"/login/?dashboard={dashboard_obj.id}"  
         messages.error(request, 'This dashboard is private. Please login to view.')

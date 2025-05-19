@@ -6,6 +6,7 @@ from django.views.decorators.http import require_POST
 from django.shortcuts import redirect
 from django.contrib import messages
 from django.urls import reverse
+from insight_hub.models import Dashboard
 
 # @csrf_exempt
 @require_POST
@@ -17,6 +18,7 @@ def register_api(request):
         email = data.get("email")
         password = data.get("password")
         username = data.get("username")
+        dashboard_id=data.get('dashboard')
 
         if User.objects.filter(username=username).exists():
             return JsonResponse({"success": False, "message": "Username already taken."}, status=400)
@@ -24,7 +26,22 @@ def register_api(request):
         user = User.objects.create_user(username=username, password=password,
                                         first_name=fname, last_name=lname, email=email)
         login(request, user, backend='django.contrib.auth.backends.ModelBackend')
-        
+        if dashboard_id:
+            try:
+                dashboard_obj=Dashboard.objects.filter(id=dashboard_id).first()
+                if dashboard_obj:
+                    dashboard_obj.allowed_users.add(user)
+                    messages.success(request, 'Allowed Dashboard viewer!')
+                    messages.success(request, 'User registered successfully')
+                    return JsonResponse({
+                        "success": True,
+                        "message":"Logged in successfully",
+                        "redirect_url": f"/dashboard/{dashboard_obj.id}"
+                    })
+                else:
+                    messages.error(request, 'Invalid dashboard ID')
+            except Exception as e:
+                    messages.error(request, 'Invalid dashboard ID')
         messages.success(request, 'User registered successfully')
         return JsonResponse({
             "success": True,
@@ -41,6 +58,7 @@ def login_api(request):
         data = json.loads(request.body)
         username = data.get('username')
         password = data.get('password')
+        dashboard_id=data.get('dashboard')
 
         if not username or not password:
             return JsonResponse({"success": False,'message': 'Username and password required'}, status=400)
@@ -49,6 +67,22 @@ def login_api(request):
 
         if user is not None:
             login(request, user, backend='django.contrib.auth.backends.ModelBackend')
+            if dashboard_id:
+                try:
+                    dashboard_obj=Dashboard.objects.filter(id=dashboard_id).first()
+                    if dashboard_obj:
+                        dashboard_obj.allowed_users.add(user)
+                        messages.success(request, 'Allowed Dashboard viewer!')
+                        messages.success(request, 'Logged in successfully')
+                        return JsonResponse({
+                            "success": True,
+                            "message":"Logged in successfully",
+                            "redirect_url": f"/dashboard/{dashboard_obj.id}"
+                        })
+                    else:
+                        messages.error(request, 'Invalid dashboard ID')
+                except Exception as e:
+                        messages.error(request, 'Invalid dashboard ID')
             messages.success(request, 'Logged in successfully')
             return JsonResponse({
                 "success": True,
