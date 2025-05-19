@@ -56,25 +56,30 @@ def update_dashboard(request,id):
     if request.user.is_authenticated:
         try:
             dashboard_obj=Dashboard.objects.filter(id=id)
-            if dashboard_obj.user==request.user:
-                if dashboard_obj:
+            if dashboard_obj.exists():
+                dashboard_obj=dashboard_obj.first()
+                if dashboard_obj.user==request.user:
                     title=request.POST.get("title")
                     if title:
                         description=request.POST.get("description")
                         is_public=request.POST.get("is_public")
-                        dashboard_obj.update(title=title,description=description,is_public=is_public)
+                        dashboard_obj.title=title
+                        dashboard_obj.description=description
+                        dashboard_obj.is_public=is_public
+                        dashboard_obj.save()
                         messages.success(request, 'Dashboard Updated!')
                         return redirect(f"/dashboard/{id}")
                     else:
                         messages.error(request, "Title can't be empty")
                         return redirect(f"/dashboard/{id}")
                 else:
-                    messages.error(request, 'Invalid dashboard ID')
-                    return redirect("index")
+                    messages.error(request, 'Only owner can update dashboard')
+                    return redirect(f"/dashboard/{id}")
             else:
-                messages.error(request, 'Only owner can update dashboard')
-                return redirect(f"/dashboard/{id}")
-        except:
+                messages.error(request, 'Invalid dashboard ID')
+                return redirect("index")
+        except Exception as e:
+            print(e)
             messages.error(request, 'Invalid dashboard ID')
             return redirect("index")
     else:
