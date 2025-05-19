@@ -10,6 +10,7 @@ class Dashboard(models.Model):
     is_public = models.BooleanField(default=False)  # Boolean field to specify public or not
     created_at = models.DateTimeField(auto_now_add=True)  # Automatically set the time when created
     updated_at = models.DateTimeField(auto_now=True)  # Automatically update on every save
+    allowed_users = models.ManyToManyField(User, related_name="shared_dashboards", blank=True)
 
     def __str__(self):
         return self.title

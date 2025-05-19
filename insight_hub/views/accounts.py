@@ -16,4 +16,5 @@ def logout(request):
         auth.logout(request)
     except:
         pass
+    messages.success(request, 'Logged out successfully')
     return redirect("index")
