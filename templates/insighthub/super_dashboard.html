@@ -174,9 +174,7 @@
                                                 name="description"
                                                 class="mt-1 block w-full rounded-md border border-blue-200 px-3 py-2 shadow-sm focus:ring-blue-400 focus:border-blue-400"
                                                 placeholder="Enter dashboard description"
-                                            >
-                                                                            {% if dashboard.description %}{{dashboard.description}}{%endif%}
-                                            </textarea>
+                                            >{% if dashboard.description %}{{dashboard.description}}{%endif%}</textarea>
                                         </div>
                                         <div class="mt-4 flex items-center space-x-3">
                                             <label class="text-sm font-semibold text-gray-700">Public<span class="text-red-600">*</span></label>
