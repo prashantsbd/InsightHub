@@ -7,6 +7,7 @@ urlpatterns = [
     path('login/',accounts.login_page,name="login"),
     path("logout/",accounts.logout, name="logout"),
     path('dashboard/<uuid:id>/', views.dashboard, name='dashboard'),
+    path('delete_dashboard/<uuid:id>/', views.delete_dashboard, name='delete_dashboard'),
 
     path("api/register/", api_accounts.register_api, name="register_api"),
     path("api/login/",api_accounts.login_api,name="login_api"),
