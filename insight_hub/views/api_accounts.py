@@ -26,7 +26,6 @@ def register_api(request):
         login(request, user, backend='django.contrib.auth.backends.ModelBackend')
         
         messages.success(request, 'User registered successfully')
-        messages.success(request, 'User registered successfully')
         return JsonResponse({
             "success": True,
             "message":"User registered successfully",
