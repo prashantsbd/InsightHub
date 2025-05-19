@@ -11,7 +11,6 @@ from django.contrib import messages
 def index(request):
     if request.user.is_authenticated:
         dashboards=Dashboard.objects.filter(user=request.user)
-        print(dashboards)
         return render(request,'insighthub/super_dashboard.html',{'all_dashboard':dashboards})
     else:
         return render(request,'insighthub/landing.html')
@@ -45,6 +44,35 @@ def delete_dashboard(request,id):
                     return redirect("index")
             else:
                 messages.error(request, 'Only owner can delete dashboard')
+                return redirect(f"/dashboard/{id}")
+        except:
+            messages.error(request, 'Invalid dashboard ID')
+            return redirect("index")
+    else:
+        messages.error(request, 'User not authenticated')
+        return redirect("login")
+
+def update_dashboard(request,id):
+    if request.user.is_authenticated:
+        try:
+            dashboard_obj=Dashboard.objects.filter(id=id)
+            if dashboard_obj.user==request.user:
+                if dashboard_obj:
+                    title=request.POST.get("title")
+                    if title:
+                        description=request.POST.get("description")
+                        is_public=request.POST.get("is_public")
+                        dashboard_obj.update(title=title,description=description,is_public=is_public)
+                        messages.success(request, 'Dashboard Updated!')
+                        return redirect(f"/dashboard/{id}")
+                    else:
+                        messages.error(request, "Title can't be empty")
+                        return redirect(f"/dashboard/{id}")
+                else:
+                    messages.error(request, 'Invalid dashboard ID')
+                    return redirect("index")
+            else:
+                messages.error(request, 'Only owner can update dashboard')
                 return redirect(f"/dashboard/{id}")
         except:
             messages.error(request, 'Invalid dashboard ID')
