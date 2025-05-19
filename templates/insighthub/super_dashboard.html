@@ -87,7 +87,7 @@
                             
                         </div>
                         <div class="flex justify-end w-full">
-                            <form action="" method="get">
+                            <form action="/dashboard/{{ dashboard.id }}" method="get">
                                 <button type="submit" class="see-more cursor-pointer font-semibold text-blue-600 underline decoration-dashed">
                                     See More &gt;&gt;&gt;
                                 </button>
@@ -128,7 +128,7 @@
                                         <div class="happen">You want to delete this dashboard?</div>
                                     </div>
                                     <div class="mt-6">
-                                        <form id="deleteDashboardForm-{{ dashboard.id }}" action="/dashboard/delete/{{ dashboard.id }}" method="POST">
+                                        <form id="deleteDashboardForm-{{ dashboard.id }}" action="/delete_dashboard/{{ dashboard.id }}" method="POST">
                                             {% csrf_token %}
                                             <!-- Hidden input to pass the dashboard ID -->
                                             <input type="hidden" name="dashboard_id" value="{{ dashboard.id }}">
