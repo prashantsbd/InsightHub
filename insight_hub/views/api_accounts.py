@@ -5,6 +5,7 @@ import json
 from django.views.decorators.http import require_POST
 from django.shortcuts import redirect
 from django.contrib import messages
+from django.urls import reverse
 
 # @csrf_exempt
 @require_POST
@@ -22,11 +23,17 @@ def register_api(request):
 
         user = User.objects.create_user(username=username, password=password,
                                         first_name=fname, last_name=lname, email=email)
-        login(request, user)
+        login(request, user, backend='django.contrib.auth.backends.ModelBackend')
         
         messages.success(request, 'User registered successfully')
-        return redirect("index")
+        messages.success(request, 'User registered successfully')
+        return JsonResponse({
+            "success": True,
+            "message":"User registered successfully",
+            "redirect_url": reverse("index")
+        })
     except Exception as e:
+        print("HIIII")
         return JsonResponse({"success": False, "message": str(e)}, status=500)
 
 @require_POST
@@ -42,9 +49,13 @@ def login_api(request):
         user = authenticate(request, username=username, password=password)
 
         if user is not None:
-            login(request, user)
+            login(request, user, backend='django.contrib.auth.backends.ModelBackend')
             messages.success(request, 'Logged in successfully')
-            return redirect("index")
+            return JsonResponse({
+                "success": True,
+                "message":"Logged in successfully",
+                "redirect_url": reverse("index")
+            })
         else:
             return JsonResponse({"success": False,'message': 'Invalid credentials'}, status=401)
 
