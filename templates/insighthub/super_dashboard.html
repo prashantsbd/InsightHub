@@ -36,35 +36,185 @@
     </button>
     <div class="my-dashboard-container">
         <div class="boiler-box grid grid-cols-2 w-full gap-6 py-8 h-96">
-            <div class="business flex flex-col justify-start space-y-3 items-start border-2 border-blue-200 rounded-xl p-6 shadow-lg shadow-xl shadow-blue-300/50">
-                <div class="top-column flex justify-between items-center w-full">
-                    <div class="dash-info-left order-1 flex-grow">
-                        <div class="dash-title text-xl text-blue-600 font-bold">Dashboard title</div>
-                        <div class="dash-status text-sky-600">Status: Public</div>
-                    </div>
-                    <div class="dash-info-right order-2">
-                        <div class="function-group">
-                            <div class="dash-QR bg-blue-600 text-white text-sm font-semibold px-3 py-0.5 border-1 border-blue-600 rounded-lg">QR</div>
+            {% if request.user.dashboards.exists %}
+                {% for dashboard in request.user.dashboards.all %}
+                    <div class="flex flex-col justify-start space-y-3 items-start border-2 border-blue-200 rounded-xl p-6 shadow-lg shadow-xl shadow-blue-300/50">
+                        <div class="top-column flex justify-between items-center w-full">
+                            <div class="dash-info-left order-1 flex-grow">
+                                <div class="dash-title text-xl text-blue-600 font-bold">{{ dashboard.title }}</div>
+                                <div class="dash-status text-sky-600">Status: {% if dashboard.is_public%} 'Public' {%else%} 'Private' {%endif%}</div>
+                            </div>
+                            <div class="dash-info-right order-2">
+                                <div class="function-group flex space-x-2">
+                                    <button 
+                                        class="dash-QR flex items-center cursor-pointer bg-blue-600 text-white text-sm font-semibold px-3 py-0.5 border-1 border-blue-600 rounded-lg"
+                                        data-bs-toggle="modal" 
+                                        data-bs-target="#shareQRModal-{{ dashboard.id }}"
+                                    >
+                                        QR
+                                    </button>
+                                    <button 
+                                        class="dash-edit flex items-center cursor-pointer bg-amber-600 text-white text-sm font-semibold px-3 py-0.5 border-1 border-amber-600 rounded-lg"
+                                        data-bs-toggle="modal" 
+                                        data-bs-target="#editDashboardModal-{{ dashboard.id }}"
+                                        data-id="{{ dashboard.id }}"
+                                    >
+                                        <i class="fa-solid fa-pen-to-square"></i>
+                                    </button>
+                                    <button 
+                                        class="dash-delete flex items-center cursor-pointer bg-red-600 text-white text-sm font-semibold px-3 py-0.5 border-1 border-red-600 rounded-lg"
+                                        data-bs-toggle="modal" 
+                                        data-bs-target="#deleteDashboardModal-{{ dashboard.id }}"
+                                        data-id="{{ dashboard.id }}"
+                                    >
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="charts-info flex">
+                            <div class="charts-head mr-4 font-semibold">Charts:</div>
+                            <div class="charts-all flex space-x-3">
+                                {% for chart in dashboard.charts.all %}
+                                    <div class="chart bg-blue-100 border-1 border-blue-100 rounded-xl px-2">{{ chart.chart_type }}</div>
+                                {% empty %}
+                                    <div class="text-gray-500">No charts available</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="description flex-grow overflow-hidden text-ellipsis line-clamp-3 text-slate-600">
+                            {% if dashboard.description %}{{dashboard.description}}{%endif%}
+                            
+                        </div>
+                        <div class="flex justify-end w-full">
+                            <form action="" method="get">
+                                <button type="submit" class="see-more cursor-pointer font-semibold text-blue-600 underline decoration-dashed">
+                                    See More &gt;&gt;&gt;
+                                </button>
+                            </form>
                         </div>
                     </div>
-                </div>
-                <div class="charts-info flex">
-                    <div class="charts-head mr-4 font-semibold">Charts:</div>
-                    <div class="charts-all flex space-x-3">
-                        <div class="chart bg-blue-100 border-1 border-blue-100 rounded-xl px-2">PieChart</div>
-                        <div class="chart bg-blue-100 border-1 border-blue-100 rounded-xl px-2">Histogram</div>
-                        <div class="chart bg-blue-100 border-1 border-blue-100 rounded-xl px-2">Bars</div>
+                    <div class="modal fade" id="shareQRModal-{{ dashboard.id }}" tabindex="-1" aria-labelledby="shareQRModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-scrollable">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title font-semibold" id="shareQRModalLabel">Share via QR</h5>
+                                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="QR-container px-2 flex flex-column items-center justify-center space-y-4 mb-2">
+                                        <div class="QR-img w-64 h-64 flex justify-center items-center">
+                                            <img 
+                                                src="/media/qr_codes/dashboard_{{ dashboard.id }}.png" 
+                                                class="w-full h-full object-contain"
+                                                alt="QR code"
+                                            >
+                                        </div>
+                                        <div class="warn-msg flex justify-center text-slate-600 text-center">Please do not share this QR, Your data insights are shared through this</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                </div>
-                <div class="description flex-grow overflow-hidden text-ellipsis line-clamp-3 text-slate-600">
-                    Our patner since 2010, Every quarter they elevated their growth and sales funnel with the insights they got over their data using our software, someone behind their low churn rate is just "INSIGHT HUB"
-                </div>
-                <div class="flex justify-end w-full">
-                    <div class="see-more cursor-pointer font-semibold text-blue-600 underline decoration-dashed">
-                        See More &gt;&gt;&gt;
+                    <div class="modal fade" id="deleteDashboardModal-{{ dashboard.id }}" tabindex="-1" aria-labelledby="deleteDashboardModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered modal-sm">
+                            <div class="modal-content">
+                                <div class="modal-body">
+                                    <div class="warn-contain flex flex-col space-y-4">
+                                        <div class="top-wrap flex">
+                                            <div class="ask text-xl font-semibold flex flex-grow">Are you sure?</div>
+                                            <button type="button" class="btn-close focus:shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+                                        <div class="happen">You want to delete this dashboard?</div>
+                                    </div>
+                                    <div class="mt-6">
+                                        <form id="deleteDashboardForm-{{ dashboard.id }}" action="/dashboard/delete/{{ dashboard.id }}" method="POST">
+                                            {% csrf_token %}
+                                            <!-- Hidden input to pass the dashboard ID -->
+                                            <input type="hidden" name="dashboard_id" value="{{ dashboard.id }}">
+                                            
+                                            <button
+                                                type="submit"
+                                                class="w-full py-2 px-4 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 transition"
+                                            >
+                                                Delete
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                </div>
-            </div>
+                    <div class="modal fade" id="editDashboardModal-{{ dashboard.id }}" tabindex="-1" aria-labelledby="editDashboardModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-scrollable">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="editDashboardModalLabel">Edit Dashboard</h5>
+                                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <form id="editDashboardForm-{{ dashboard.id }}" method="POST" action="/dashboard/update/{{ dashboard.id }}">
+                                        {% csrf_token %}
+                                        <div>
+                                            <label class="block text-sm font-semibold text-gray-700">Title<span class="text-red-600">*</span></label>
+                                            <input
+                                                id="title"
+                                                type="text"
+                                                required
+                                                class="mt-1 block w-full rounded-md border border-blue-200 px-3 py-2 shadow-sm focus:ring-blue-400 focus:border-blue-400"
+                                                placeholder="Enter dashboard title"
+                                                value={{ dashboard.title }}
+                                            />
+                                        </div>
+                                        <div class="mt-4">
+                                            <label class="block text-sm font-semibold text-gray-700">Description</label>
+                                            <textarea
+                                                id="description"
+                                                class="mt-1 block w-full rounded-md border border-blue-200 px-3 py-2 shadow-sm focus:ring-blue-400 focus:border-blue-400"
+                                                placeholder="Enter dashboard description"
+                                            >
+                                                                            {% if dashboard.description %}{{dashboard.description}}{%endif%}
+                                            </textarea>
+                                        </div>
+                                        <div class="mt-4 flex items-center space-x-3">
+                                            <label class="text-sm font-semibold text-gray-700">Public<span class="text-red-600">*</span></label>
+                                            <input
+                                                type="checkbox"
+                                                id="is_public"
+                                                class="toggle-checkbox hidden"
+                                                data-toggle="true"
+                                                {% if dashboard.is_public %} checked {% endif %} 
+                                            />
+                                            <label
+                                                for="is_public"
+                                                class="toggle-label block w-10 h-5 bg-green-600 rounded-full cursor-pointer"
+                                            >
+                                                <span
+                                                    class="toggle-ball block w-5 h-5 bg-white rounded-full shadow transform transition-all duration-300"
+                                                    style="transform: translateX({%if dashboard.is_public %}'100%'{%else%}'0%'{%endif%});"
+
+                                                ></span>
+                                            </label>
+                                        </div>
+                                        <div class="mt-6">
+                                            <button
+                                                type="submit"
+                                                class="w-full py-2 px-4 bg-amber-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition"
+                                            >
+                                                Update Dashboard
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% empty %}
+                    <p>No dashboards available.</p>
+                {% endfor %}
+            {% else %}
+                <p>No dashboards found.</p>
+            {% endif %}
         </div>
     </div>
     <div class="modal fade" id="createDashboardModal" tabindex="-1" aria-labelledby="createDashboardModalLabel" aria-hidden="true">
