@@ -5,6 +5,7 @@ import json
 from django.views.decorators.http import require_POST
 from insight_hub.models import Dashboard
 from django.contrib import messages
+from insight_hub.utils.for_qr import generate_dashboard_qr
 
 @require_POST
 def upload_csv(request):
@@ -24,6 +25,7 @@ def create_dashboard(request):
             description=data.get("description")
             is_public=data.get("is_public")
             dashboard_obj=Dashboard.objects.create(user=user,title=title,description=description,is_public=is_public)
+            generate_dashboard_qr(full_url=request.build_absolute_uri(), dash_id=dashboard_obj.id)
             messages.success(request, 'Dashboard created successfully!')
             return JsonResponse({"success":True,"message":"Dashboard created successfully","redirect_url" : f"/dashboard/{dashboard_obj.id}" })
         else:

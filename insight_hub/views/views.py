@@ -30,3 +30,25 @@ def dashboard(request, id):
         redirect_url = f"/login/?dashboard={dashboard_obj.id}"
         messages.error(request, 'This dashboard is private. Please login to view.')
         return redirect(redirect_url)
+
+def delete_dashboard(request,id):
+    if request.user.is_authenticated:
+        try:
+            dashboard_obj=Dashboard.objects.filter(id=id).first()
+            if dashboard_obj.user==request.user:
+                if dashboard_obj:
+                    messages.success(request, 'Dashboard Deleted!')
+                    dashboard_obj.delete()
+                    return redirect("index")
+                else:
+                    messages.error(request, 'Invalid dashboard ID')
+                    return redirect("index")
+            else:
+                messages.error(request, 'Only owner can delete dashboard')
+                return redirect(f"/dashboard/{id}")
+        except:
+            messages.error(request, 'Invalid dashboard ID')
+            return redirect("index")
+    else:
+        messages.error(request, 'User not authenticated')
+        return redirect("login")
