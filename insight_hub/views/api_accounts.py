@@ -10,7 +10,6 @@ from django.views.decorators.http import require_POST
 def register_api(request):
     try:
         data = json.loads(request.body)
-        print(data)
         fname = data.get("fname")
         lname = data.get("lname")
         email = data.get("email")
