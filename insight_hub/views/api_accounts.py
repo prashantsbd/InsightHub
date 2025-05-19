@@ -1,9 +1,10 @@
 from django.http import JsonResponse
 from django.contrib.auth.models import User
-from django.contrib.auth import login, authenticate, logout
-from django.views.decorators.csrf import csrf_exempt
+from django.contrib.auth import login, authenticate
 import json
 from django.views.decorators.http import require_POST
+from django.shortcuts import redirect
+from django.contrib import messages
 
 # @csrf_exempt
 @require_POST
@@ -22,7 +23,9 @@ def register_api(request):
         user = User.objects.create_user(username=username, password=password,
                                         first_name=fname, last_name=lname, email=email)
         login(request, user)
-        return JsonResponse({"success": True, "message": "User registered successfully"})
+        
+        messages.success(request, 'User registered successfully')
+        return redirect("index")
     except Exception as e:
         return JsonResponse({"success": False, "message": str(e)}, status=500)
 
@@ -40,14 +43,10 @@ def login_api(request):
 
         if user is not None:
             login(request, user)
-            return JsonResponse({"success": True,'message': 'Login successful', 'username': user.username})
+            messages.success(request, 'Logged in successfully')
+            return redirect("index")
         else:
             return JsonResponse({"success": False,'message': 'Invalid credentials'}, status=401)
 
     except json.JSONDecodeError:
         return JsonResponse({"success": False,'message': 'Invalid JSON'}, status=400)
-
-@require_POST
-def logout_api(request):
-    logout(request)
-    return JsonResponse({"success": True,'message': 'Logged out user'})

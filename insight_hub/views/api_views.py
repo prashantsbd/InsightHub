@@ -9,10 +9,10 @@ from insight_hub.models import Dashboard
 def upload_csv(request):
     if request.user.is_authenticated:
         files=request.FILES.get("main_file")
+
         return  JsonResponse({"user":True})
     else:
         return  JsonResponse({"user":False})
-    return None
 
 @require_POST
 def create_dashboard(request):

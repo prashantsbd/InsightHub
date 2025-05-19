@@ -1,8 +1,7 @@
 from django.shortcuts import render, redirect
-from django.http import HttpResponse
-from django.contrib.auth.models import User,auth
-from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.models import auth
 from django.contrib import messages
+from django.contrib import auth
 
 # Create your views here.
 
@@ -12,6 +11,9 @@ def register_page(request):
 def login_page(request):
     return render(request,'accounts/login.html')
 
-def logout_page(request):
-    logout(request)
-    return redirect("dashboard")
+def logout(request):
+    try:
+        auth.logout(request)
+    except:
+        pass
+    return redirect("index")
