@@ -13,12 +13,12 @@ def index(request):
         return render(request,'insighthub/super_dashboard.html',{'all_dashboard':dashboards})
     else:
         return render(request,'insighthub/landing.html')
-    
+
 def dashboard(request, id):
     dashboard_obj = get_object_or_404(Dashboard, id=id)
     if dashboard_obj.is_public:
-        # for in
-        return render(request,'insighthub/dashboard.html',{"dashboard":dashboard_obj})
+        chart_objs=Chart.objects.filter(dashboard=dashboard_obj)
+        return render(request,'insighthub/dashboard.html',{"dashboard":dashboard_obj,"charts":chart_objs})
     elif request.user.is_authenticated:
         if request.user == dashboard_obj.user or request.user in dashboard_obj.allowed_users.all():
             return render(request,'insighthub/dashboard.html',{"dashboard":dashboard_obj})      
@@ -93,6 +93,7 @@ def create_chart(request,id):
         if dashboard_obj.exists():
             if dashboard_obj.user == request.user:
                 csv_file=request.FILES.get("main_file")
+                print(csv_file)
                 title=request.POST.get("title","")
                 if csv_file and len("title") > 1 :
                     #FOR CHART MODEL
