@@ -43,3 +43,4 @@ def create_dashboard(request):
             return JsonResponse({"success":False,"error":"Title can't be empty!"})
     else:
         return JsonResponse({"success":False,"error":"User not authenticated!"})
+
