@@ -128,7 +128,7 @@
                                         <div class="happen">You want to delete this dashboard?</div>
                                     </div>
                                     <div class="mt-6">
-                                        <form id="deleteDashboardForm-{{ dashboard.id }}" action="/delete_dashboard/{{ dashboard.id }}" method="POST">
+                                        <form id="deleteDashboardForm-{{ dashboard.id }}" action="/delete_dashboard/{{ dashboard.id }}/" method="POST">
                                             {% csrf_token %}
                                             <!-- Hidden input to pass the dashboard ID -->
                                             <input type="hidden" name="dashboard_id" value="{{ dashboard.id }}">
@@ -153,7 +153,7 @@
                                     <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
                                 </div>
                                 <div class="modal-body">
-                                    <form id="editDashboardForm-{{ dashboard.id }}" method="POST" action="/update_dashboard/{{ dashboard.id }}">
+                                    <form id="editDashboardForm-{{ dashboard.id }}" method="POST" action="/update_dashboard/{{ dashboard.id }}/">
                                         {% csrf_token %}
                                         <div>
                                             <label class="block text-sm font-semibold text-gray-700">Title<span class="text-red-600">*</span></label>
