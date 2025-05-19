@@ -7,5 +7,5 @@ class InsightHubConfig(AppConfig):
     verbose_name = "Insights Hub"
     # label="insight_hub_app"
 
-    # def ready(self):
-    #     import insight_hub.signals
+    def ready(self):
+        import insight_hub.signals

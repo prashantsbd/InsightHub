@@ -4,6 +4,7 @@ from django.contrib.auth import authenticate
 from insight_hub.models import Dashboard
 from insight_hub.utils.for_qr import generate_dashboard_qr
 from django.shortcuts import redirect
+from django.urls import reverse
 from django.contrib import messages
 
 # Create your views here.
@@ -28,9 +29,9 @@ def dashboard(request, id):
             return HttpResponseForbidden("You're not allowed to view this private dashboard.")
     else:
         request.session['dashboard_id'] = str(dashboard_obj.id)
-        redirect_url = f"/login/?dashboard={dashboard_obj.id}"
+        login_url = reverse('login') + '?dashboard='+str(dashboard_obj.id)+'&'+ 'next=' + reverse('dashboard', args=[dashboard_obj.id])
         messages.error(request, 'This dashboard is private. Please login to view.')
-        return redirect(redirect_url)
+        return redirect(login_url)
 
 def delete_dashboard(request,id):
     if request.user.is_authenticated:

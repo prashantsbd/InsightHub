@@ -13,6 +13,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 from pathlib import Path
 import os
 from dotenv import load_dotenv
+from django.contrib.messages import constants as messages
 
 load_dotenv()
 
@@ -41,7 +42,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'insight_hub',
+    'insight_hub.apps.InsightHubConfig',
 
     'django.contrib.sites',
     'allauth',
@@ -66,6 +67,10 @@ MIDDLEWARE = [
 SITE_ID = 1
 
 ROOT_URLCONF = 'core.urls'
+
+MESSAGE_TAGS = {
+    messages.ERROR: 'danger',
+}
 
 TEMPLATES = [
     {
