@@ -20,12 +20,12 @@ def generate_pie_chart(df, y_column):
     return {
         "labels": counts.index.tolist(),
         "data": counts.values.tolist(),
-        "type": "pie"
+        "type": "PieChart"
     }
 
 # Chart type → function map
 chart_function_map = {
     "line": generate_line_chart,
     "bar": generate_bar_chart,
-    "pie": generate_pie_chart,
+    "PieChart": generate_pie_chart,
 }

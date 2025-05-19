@@ -33,6 +33,7 @@ class Chart(models.Model):
         return f"Chart: {self.title} ({self.chart_type})"
     
     def get_chart_data(self):
+        print(self.chart_type)
         try:
             csv_file = self.csv_file.file_path
         except CSVFile.DoesNotExist:
@@ -51,7 +52,22 @@ class Chart(models.Model):
             return {"error": "Unsupported chart type."}
 
         # Pass appropriate args
-        if self.chart_type == "pie":
-            return chart_func(df, self.y_column)
+        if self.chart_type == "PieChart":
+            return chart_func(df, self.x_column)
         else:
             return chart_func(df, self.x_column, self.y_column)
+    
+    def get_chart_options(self):
+        try:
+            csv_file = self.csv_file.file_path
+        except CSVFile.DoesNotExist:
+            return {"error": "No CSV file attached to this chart."}
+
+        if not csv_file or not os.path.exists(csv_file.path):
+            return {"error": "CSV file not found."}
+
+        try:
+            df = pd.read_csv(csv_file.path)
+        except Exception as e:
+            return {"error": f"Error reading CSV: {str(e)}"}
+        return list(df.columns)

@@ -25,6 +25,7 @@ def dashboard(request, id):
                 "description": chart.description,
                 "data": chart.get_chart_data(),
             })
+            print(chart.get_chart_options())
         print(chart_data)
         return render(request,'insighthub/dashboard.html',{"dashboard":dashboard_obj,"charts":chart_objs})
     elif request.user.is_authenticated:
