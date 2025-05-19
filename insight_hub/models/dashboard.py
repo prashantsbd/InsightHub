@@ -1,7 +1,9 @@
 from django.db import models
 from django.contrib.auth.models import User
+import uuid
 
 class Dashboard(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     user = models.ForeignKey(User, on_delete=models.CASCADE, null=False, related_name="dashboards")  # User as ManyToOne field, not null
     title = models.CharField(max_length=200, null=False)  # Title, not null
     description = models.TextField(null=True, blank=True)  # Description, nullable
