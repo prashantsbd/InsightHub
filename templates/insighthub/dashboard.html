@@ -397,7 +397,7 @@
                             defaultXOption.value = "";
                             defaultXOption.textContent = "Select a column";
                             xColumnSelect.appendChild(defaultXOption);
-                            Object.keys(data.data.numeric).forEach(col => {
+                            Object.keys(data.data.columns).forEach(col => {
                                 const option = document.createElement("option");
                                 option.value = col;
                                 option.textContent = col;
@@ -409,7 +409,7 @@
                             defaultYOption.value = "";
                             defaultYOption.textContent = "Default: Count";
                             yColumnSelect.appendChild(defaultYOption);
-                            Object.keys(data.data.columns).forEach(col => {
+                            data.data.numeric.forEach(col => {
                                 const option = document.createElement("option");
                                 option.value = col;
                                 option.textContent = col;
