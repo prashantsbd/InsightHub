@@ -160,7 +160,7 @@ def update_chart(request,id):
 def delete_chart(request,id):
     if request.user.is_authenticated:
         chart_obj=Chart.objects.filter(id=id)
-        dashboard_id=chart_obj.dashboard.id
+        dashboard_id=chart_obj.first().dashboard.id
         print(dashboard_id)
         if chart_obj.exists():
             chart_obj.delete()
