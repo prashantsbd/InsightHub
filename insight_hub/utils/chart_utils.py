@@ -11,7 +11,7 @@ def generate_line_chart(df, x_column, y_column):
 def generate_bar_chart(df, x_column, y_column):
     return {
         "labels": df[x_column].tolist(),
-        "data": df[y_column].tolist(),
+        # "data": df[y_column].tolist(),
         "type": "bar"
     }
 
