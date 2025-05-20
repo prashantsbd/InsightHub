@@ -9,8 +9,9 @@ def _stringify_counts(counts, x_column, chart_type):
     }
 
 def generate_grouped_chart(df, x_column, chart_type,y_column=None, operation="sum"):
-    # print()
-    if y_column != "None" and y_column != None:
+    print(y_column)
+    print("HERE WE GO")
+    if y_column != "None" and y_column !="" and y_column != None:
         # Group by x_column and sum y_column
         grouped = df.groupby(x_column)[y_column]
         if operation == "mean":
