@@ -128,7 +128,7 @@
                                     </div>
                                     <div class="mt-6">
                                         
-                                        <form id="deleteChartForm-{{ chart.id }}" action="delete_chart/{{ chart.id }}/" method="POST">
+                                        <form id="deleteChartForm-{{ chart.id }}" action="/delete_chart/{{ chart.id }}/" method="POST">
                                             {% csrf_token %}
                                             <!-- Hidden input to pass the dashboard ID -->
                                             <input type="hidden" name="dashboard_id" value="{{ dashboard.id }}">
