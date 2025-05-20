@@ -49,3 +49,17 @@ def create_dashboard(request):
     else:
         return JsonResponse({"success":False,"error":"User not authenticated!"})
 
+@require_POST
+def like_dashboard(request):
+    data = json.loads(request.body)
+    dashboard_id=data.get("dashboard_id")
+    dashboard_obj = Dashboard.objects.filter(id=dashboard_id).first()
+    if dashboard_obj.likes.filter(id=request.user.id).exists():
+        dashboard_obj.likes.remove(request.user)
+        new_number_of_likes=dashboard_obj.number_of_likes()
+        response={'success':True,'new_number_of_likes':new_number_of_likes,"is_liked":False}
+    else:
+        dashboard_obj.likes.add(request.user)
+        new_number_of_likes=dashboard_obj.number_of_likes()
+        response={'success':True,'new_number_of_likes':new_number_of_likes,"is_liked":True}
+    return JsonResponse(response)

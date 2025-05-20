@@ -25,21 +25,26 @@ def dashboard(request, id):
                 "description": chart.description,
                 "data": chart.get_chart_data(),
             })
-        print(chart_data)
-        # if dashboard_obj.objects.
-        return render(request,'insighthub/dashboard.html',{"dashboard":dashboard_obj,"combined":zip(chart_objs,chart_data),"charts":chart_objs,"chart_data":chart_data})
+        liked=False
+        all_liked=dashboard_obj.likes
+        if  all_liked.filter(id=request.user.id).first():
+            liked=True
+        return render(request,'insighthub/dashboard.html',{"dashboard":dashboard_obj,"combined":zip(chart_objs,chart_data),'is_liked':liked})
     elif request.user.is_authenticated:
         if request.user == dashboard_obj.user or request.user in dashboard_obj.allowed_users.all():
             chart_objs=Chart.objects.filter(dashboard=dashboard_obj)
             chart_data = []
-            print(chart_objs)
             for chart in chart_objs:
                 chart_data.append({
                     "title": chart.title,
                     "description": chart.description,
                     "data": chart.get_chart_data(),
                 })
-            return render(request,'insighthub/dashboard.html',{"dashboard":dashboard_obj,"combined":zip(chart_objs,chart_data),"charts":chart_objs,"chart_data":chart_data})
+            liked=False
+            all_liked=dashboard_obj.likes
+            if  all_liked.filter(id=request.user.id).first():
+                liked=True
+            return render(request,'insighthub/dashboard.html',{"dashboard":dashboard_obj,"combined":zip(chart_objs,chart_data),'is_liked':liked})
         else:
             return HttpResponseForbidden("You're not allowed to view this private dashboard.")
     else:
