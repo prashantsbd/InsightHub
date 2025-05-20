@@ -114,11 +114,12 @@ def create_chart(request,id):
                 title=request.POST.get("title","")
                 if csv_file and len("title") > 1 :
                     #FOR CHART MODEL
+                    operation=request.POST.get("operation")
                     chart_type=request.POST.get("chart_type")
                     description=request.POST.get("description")
                     x_column=request.POST.get("x_column")
                     y_column=request.POST.get("y_column")
-                    chart_obj=Chart.objects.create(dashboard=dashboard_obj.first(),chart_type=chart_type,title=title, description=description,x_column=x_column,y_column=y_column)
+                    chart_obj=Chart.objects.create(operation=operation,dashboard=dashboard_obj.first(),chart_type=chart_type,title=title, description=description,x_column=x_column,y_column=y_column)
                     
                     csv_file = CSVFile.objects.create(chart=chart_obj, file_path=csv_file)
 
@@ -146,11 +147,12 @@ def update_chart(request,id):
             if dashboard_obj.first().user == request.user:
                 title=request.POST.get("title","")
                 if len("title") > 1:
+                    operation=request.POST.get("operation")
                     chart_type=request.POST.get("chart_type")
                     description=request.POST.get("description")
                     x_column=request.POST.get("x_column")
                     y_column=request.POST.get("y_column")
-                    chart_obj.update(dashboard=dashboard_obj.first(),chart_type=chart_type,title=title, description=description,x_column=x_column,y_column=y_column)
+                    chart_obj.update(dashboard=dashboard_obj.first(),operation=operation,chart_type=chart_type,title=title, description=description,x_column=x_column,y_column=y_column)
                     messages.success(request,"Chart updated successfully!")
                     return redirect(f"/dashboard/{id}")
                 else:

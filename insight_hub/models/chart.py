@@ -48,11 +48,12 @@ class Chart(models.Model):
             return {"error": f"Error reading CSV: {str(e)}"}
 
         chart_func = chart_function_map.get(self.chart_type)
-        print(self.chart_type)
+
         if not chart_func:
             return {"error": "Unsupported chart type."}
-
-        return chart_func(df, self.x_column, self.y_column if hasattr(self, 'y_column') else None)
+        if self.chart_type == "pie":
+            return chart_func(df, self.x_column)
+        return chart_func(df, self.x_column, self.y_column if hasattr(self, 'y_column') else None, self.operation)
         # Pass appropriate args
         # if self.chart_type == "PieChart":
         #     return chart_func(df, self.x_column)
