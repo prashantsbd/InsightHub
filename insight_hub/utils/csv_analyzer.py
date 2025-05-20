@@ -5,7 +5,8 @@ def analyze_csv(file_path):
         df = pd.read_csv(file_path)
 
         analysis = {
-            "columns": {}
+            "columns": {},
+            "numeric": list(df.select_dtypes(include='number').columns)
         }
 
         for col in df.columns:
