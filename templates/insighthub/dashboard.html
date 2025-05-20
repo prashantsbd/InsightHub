@@ -30,11 +30,11 @@
 
 {% block content %}
 <div class="my-container max-w-screen-4xl p-6">
-    {% if request.user == dashboard.user%}
-        <div class="my-button-contain flex flex-col justify-center text-center space-y-4">
-            <div class="header-container">
-                <div class="header font-bold text-4xl">Dashboard: <span class="text-blue-600">{{ dashboard.title }}</span></div>
-            </div>
+    <div class="my-button-contain flex flex-col justify-center text-center space-y-4">
+        <div class="header-container">
+            <div class="header font-bold text-4xl">Dashboard: <span class="text-blue-600">{{ dashboard.title }}</span></div>
+        </div>
+        {% if request.user == dashboard.user%}
             <div class="my-botton">
                 <button 
                     class="bg-blue-600 text-white px-4 font-semibold py-2 rounded-lg shadow hover:bg-blue-700 transition"
@@ -44,9 +44,8 @@
                     Create Chart
                 </button>
             </div>
-        </div>
-    {% endif %}
-
+        {% endif %}
+    </div>
     <div class="my-dashboard-container">
         <div class="boiler-box grid grid-cols-2 w-full gap-8 py-8">
             {% if dashboard.charts.exists %}
