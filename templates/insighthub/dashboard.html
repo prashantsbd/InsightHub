@@ -46,7 +46,6 @@
                         <div class="top-column flex justify-between items-center w-full">
                             <div class="dash-info-left order-1 flex flex-col flex-grow space-y-4">
                                 <div class="dash-title text-xl text-blue-600 font-bold">{{ chart.title }}</div>
-                                {{ chart.get_chart_options }}
                             </div>
                             <div class="dash-info-right order-2">
                                 <div class="function-group flex space-x-2">
@@ -123,7 +122,7 @@
                                             <select
                                                 id="update-chartType"
                                                 class="mt-1 block w-full rounded-md border border-blue-200 px-3 py-2 shadow-sm focus:ring-blue-400 focus:border-blue-400"
-                                                onchange="handleChartTypeChange()"
+                                                onchange="console.log('hello')"
                                                 required
                                             >
                                                 <option value="">Select Chart Type</option>
@@ -137,8 +136,8 @@
 
                                         <!-- Column Selections -->
                                         <div id="xCol" class="mb-4">
-                                            <label for="xColumn" class="block text-sm font-semibold text-gray-700">Select X Column<span class="text-red-600">*</span></label>
-                                            <select id="xColumn" class="mt-1 block w-full rounded-md border border-blue-200 px-3 py-2 shadow-sm focus:ring-blue-400 focus:border-blue-400" required>
+                                            <label for="xCol" class="block text-sm font-semibold text-gray-700">Select X Column<span class="text-red-600">*</span></label>
+                                            <select id="xCol" class="mt-1 block w-full rounded-md border border-blue-200 px-3 py-2 shadow-sm focus:ring-blue-400 focus:border-blue-400" required>
                                                 {%for i in chart.get_chart_options %}
                                                     <option value="{{i}}">{{i}}</option>
                                                 {%endfor%}
@@ -146,8 +145,8 @@
                                         </div>
 
                                         <div id="yCol" class="mb-4">
-                                            <label for="yColumn" class="block text-sm font-semibold text-gray-700">Select Y Column<span class="text-red-600">*</span></label>
-                                            <select id="yColumn" class="mt-1 block w-full rounded-md border border-blue-200 px-3 py-2 shadow-sm focus:ring-blue-400 focus:border-blue-400">
+                                            <label for="yCol" class="block text-sm font-semibold text-gray-700">Select Y Column<span class="text-red-600">*</span></label>
+                                            <select id="yCol" class="mt-1 block w-full rounded-md border border-blue-200 px-3 py-2 shadow-sm focus:ring-blue-400 focus:border-blue-400">
                                                 {%for i in chart.get_chart_options %}
                                                     <option value="{{i}}">{{i}}</option>
                                                 {%endfor%}
