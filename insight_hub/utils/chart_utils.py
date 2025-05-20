@@ -6,7 +6,8 @@ def generate_line_chart(df, y_column):
     return {
         "labels": counts.index.tolist(),
         "data": counts.values.tolist(),
-        "type": "line"
+        "type": "line",
+        "column":y_column
     }
 
 def generate_bar_chart(df, y_column):
@@ -14,15 +15,17 @@ def generate_bar_chart(df, y_column):
     return {
         "labels": counts.index.tolist(),
         "data": counts.values.tolist(),
-        "type": "bar"
+        "type": "bar",
+        "column":y_column
     }
 
-def generate_scatter_chart(df, y_column):
+def generate_scatter_chart(df, y_column,x_column):
     counts = df[y_column].value_counts()
     return {
         "labels": counts.index.tolist(),
         "data": counts.values.tolist(),
-        "type": "scatter"
+        "type": "scatter",
+        "column":y_column
     }
 
 def generate_pie_chart(df, y_column):
@@ -30,7 +33,8 @@ def generate_pie_chart(df, y_column):
     return {
         "labels": counts.index.tolist(),
         "data": counts.values.tolist(),
-        "type": "pie"
+        "type": "pie",
+        "column":y_column
     }
 
 # Chart type → function map

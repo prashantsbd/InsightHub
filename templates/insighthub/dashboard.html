@@ -84,7 +84,7 @@
           data: {
             labels: {{ data.data.labels|safe  }},
             datasets: [{
-              label: "{{ chart.title }}",
+              label: "{{ data.data.column }}",
               data: {{ data.data.data|safe }},
               backgroundColor: [
                 'rgba(255, 99, 132, 0.2)',
@@ -108,7 +108,7 @@
                 position: 'top',
               },
               title: {
-                display: true,
+                display: false,
                 text: "{{ chart.title }}"
               }
             }

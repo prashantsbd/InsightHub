@@ -8,6 +8,7 @@ from django.contrib import messages
 from insight_hub.utils.for_qr import generate_dashboard_qr
 from insight_hub.utils.csv_analyzer import analyze_csv
 from django.urls import reverse
+from urllib.parse import urljoin
 
 @require_POST
 def upload_csv(request):
@@ -39,7 +40,8 @@ def create_dashboard(request):
             description=data.get("description")
             is_public=data.get("is_public")
             dashboard_obj=Dashboard.objects.create(user=user,title=title,description=description,is_public=is_public)
-            generate_dashboard_qr(full_url=request.build_absolute_uri(), dash_id=dashboard_obj.id)
+            base_url = f"{request.scheme}://{request.get_host()}"
+            generate_dashboard_qr(full_url=urljoin(base_url, f"dashboard/{dashboard_obj.id}"), dash_id=dashboard_obj.id)
             messages.success(request, 'Dashboard created successfully!')
             return JsonResponse({"success":True,"message":"Dashboard created successfully","redirect_url" : reverse("index") })
         else:
