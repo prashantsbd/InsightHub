@@ -76,7 +76,7 @@
                             <div class="charts-head mr-4 font-semibold">Charts:</div>
                             <div class="charts-all flex space-x-3">
                                 {% for chart in dashboard.charts.all %}
-                                    <div class="chart bg-blue-100 border-1 border-blue-100 rounded-xl px-2">{{ chart.chart_type }}</div>
+                                    <div class="chart bg-blue-100 border-1 border-blue-100 rounded-xl px-2">{{ chart.title }}</div>
                                 {% empty %}
                                     <div class="text-gray-500">No charts available</div>
                                 {% endfor %}
@@ -89,7 +89,7 @@
                         <div class="flex justify-end w-full">
                             <form action="/dashboard/{{ dashboard.id }}" method="get">
                                 <button type="submit" class="see-more cursor-pointer font-semibold text-blue-600 underline decoration-dashed">
-                                    See More &gt;&gt;&gt;
+                                    Add Chart &gt;&gt;&gt;
                                 </button>
                             </form>
                         </div>
