@@ -140,7 +140,6 @@ def update_chart(request,id):
         dashboard_obj=Dashboard.objects.filter(id=id)
         chart_id=request.POST.get("chart_id")
         chart_obj=Chart.objects.filter(id=chart_id)
-        print(chart_obj)
         if dashboard_obj.exists() and chart_obj.exists():
             if dashboard_obj.first().user == request.user:
                 title=request.POST.get("title","")
@@ -169,7 +168,6 @@ def delete_chart(request,id):
     if request.user.is_authenticated:
         chart_obj=Chart.objects.filter(id=id)
         dashboard_id=chart_obj.first().dashboard.id
-        print(dashboard_id)
         if chart_obj.exists():
             chart_obj.delete()
             messages.success(request,"Chart deleted!")
