@@ -140,6 +140,7 @@ def update_chart(request,id):
         dashboard_obj=Dashboard.objects.filter(id=id)
         chart_id=request.POST.get("chart_id")
         chart_obj=Chart.objects.filter(id=chart_id)
+        print(chart_obj)
         if dashboard_obj.exists() and chart_obj.exists():
             if dashboard_obj.first().user == request.user:
                 title=request.POST.get("title","")
