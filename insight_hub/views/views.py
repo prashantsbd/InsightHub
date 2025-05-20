@@ -148,6 +148,7 @@ def update_chart(request,id):
                 title=request.POST.get("title","")
                 if len("title") > 1:
                     operation=request.POST.get("operation")
+                    print(operation)
                     chart_type=request.POST.get("chart_type")
                     description=request.POST.get("description")
                     x_column=request.POST.get("x_column")
