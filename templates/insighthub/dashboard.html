@@ -172,10 +172,10 @@
                                                 >
                                                     <option value="">Select Chart Type</option>
                                                     <!-- Check chart.chart_type and select the correct option -->
-                                                    <option value="pie" {% if chart.chart_type == "PieChart" %}selected{% endif %}>Pie Chart</option>
-                                                    <option value="bar" {% if chart.chart_type == "BarChart" %}selected{% endif %}>Bar Chart</option>
-                                                    <option value="scatter" {% if chart.chart_type == "Scatter" %}selected{% endif %}>Scatter Chart</option>
-                                                    <option value="line" {% if chart.chart_type == "Line" %}selected{% endif %}>Line Chart</option>
+                                                    <option value="pie" {% if chart.chart_type == "pie" %}selected{% endif %}>Pie Chart</option>
+                                                    <option value="bar" {% if chart.chart_type == "bar" %}selected{% endif %}>Bar Chart</option>
+                                                    <option value="scatter" {% if chart.chart_type == "scatter" %}selected{% endif %}>Scatter Chart</option>
+                                                    <option value="line" {% if chart.chart_type == "line" %}selected{% endif %}>Line Chart</option>
                                                 </select>
                                             </div>
 
@@ -185,17 +185,7 @@
                                                 <select id="xCol" class="mt-1 block w-full rounded-md border border-blue-200 px-3 py-2 shadow-sm focus:ring-blue-400 focus:border-blue-400" required>
                                                     <option value="" selected>Select Chart Type</option>
                                                     {%for i in chart.get_chart_options %}
-                                                        <option value="{{i}}">{{i}}</option>
-                                                    {%endfor%}
-                                                </select>
-                                            </div>
-
-                                            <div id="yCol" class="mb-4">
-                                                <label for="yCol" class="block text-sm font-semibold text-gray-700">Select Y Column<span class="text-red-600">*</span></label>
-                                                <select id="yCol" class="mt-1 block w-full rounded-md border border-blue-200 px-3 py-2 shadow-sm focus:ring-blue-400 focus:border-blue-400">
-                                                    <option value="" selected>Select Chart Type</option>
-                                                    {%for i in chart.get_chart_options %}
-                                                        <option value="{{i}}">{{i}}</option>
+                                                        <option value="{{i}}" {% if chart.x_column == i %}selected{% endif %}>{{i}}</option>
                                                     {%endfor%}
                                                 </select>
                                             </div>
