@@ -12,14 +12,17 @@ def generate_grouped_chart(df, x_column, y_column, chart_type):
     if y_column:
         # Group by x_column and sum y_column
         grouped = df.groupby(x_column)[y_column].sum()
+        return _stringify_counts(grouped, y_column, chart_type)
     else:
         # Just count occurrences of each x_column value
         grouped = df[x_column].value_counts()
+        return _stringify_counts(grouped, "Count", chart_type)
     return _stringify_counts(grouped, x_column, chart_type)
 
 def generate_pie_chart(df, x_column, y_column=None):
     # Always ignore y_column for pie chart
     counts = df[x_column].value_counts()
+    return _stringify_counts(counts, "Count", "pie")
     return _stringify_counts(counts, x_column, "pie")
 
 # Unified chart function map
