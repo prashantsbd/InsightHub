@@ -5,7 +5,7 @@
 {% block header %}
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <header class="bg-white shadow-sm rounded-b-xl border-b border-blue-100 sticky top-0 z-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between h-16 items-center">
+    <div class="max-w-screen-4xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between h-16 items-center">
         <a href="{% url 'index' %}" class="no-underline">
             <span class="text-2xl font-bold text-blue-600 tracking-tight select-none">
                 Insight
@@ -29,7 +29,7 @@
 {% endblock %}
 
 {% block content %}
-<div class="my-container max-w-screen-2xl p-6">
+<div class="my-container max-w-screen-4xl p-6">
     {% if request.user == dashboard.user%}
         <button 
             class="bg-blue-600 text-white px-4 font-semibold py-2 rounded-lg shadow hover:bg-blue-700 transition"
@@ -75,12 +75,12 @@
                         <div class="charts-all flex space-x-3">
                             <div class="chart bg-blue-100 border-1 border-blue-100 rounded-xl px-2">{{ chart.chart_type }}</div>
                         </div>
-<div class="chart-container">
+<div class="chart-container flex w-5/6 justify-center">
       <canvas id="chart{{ forloop.counter }}"></canvas>
       <script>
         const ctx{{ forloop.counter }} = document.getElementById("chart{{ forloop.counter }}").getContext("2d");
         new Chart(ctx{{ forloop.counter }}, {
-          type: "pie",
+          type: "{{ data.data.type  }}",
           data: {
             labels: {{ data.data.labels|safe  }},
             datasets: [{
@@ -116,7 +116,7 @@
         });
       </script>
     </div>
-                        <div class="chart-describe overflow-hidden text-ellipsis line-clamp-3 text-sky-600">{% if chart.description %}{{chart.description}}{%endif%}</div>
+                <div class="chart-describe overflow-hidden text-ellipsis line-clamp-3 text-sky-600">{% if chart.description %}{{chart.description}}{%endif%}</div>
                     </div>
                     {% if request.user == dashboard.user%}
                         <div class="modal fade" id="deleteChartModal-{{ chart.id }}" tabindex="-1" aria-labelledby="deleteChartModalLabel" aria-hidden="true">
@@ -172,10 +172,10 @@
                                                 >
                                                     <option value="">Select Chart Type</option>
                                                     <!-- Check chart.chart_type and select the correct option -->
-                                                    <option value="1D-PieChart" {% if chart.chart_type == "PieChart" %}selected{% endif %}>Pie Chart (1D)</option>
-                                                    <option value="1D-BarChart" {% if chart.chart_type == "BarChart" %}selected{% endif %}>Bar Chart (1D)</option>
-                                                    <option value="2D-Scatter" {% if chart.chart_type == "Scatter" %}selected{% endif %}>Scatter Chart (2D)</option>
-                                                    <option value="2D-Line" {% if chart.chart_type == "Line" %}selected{% endif %}>Line Chart (2D)</option>
+                                                    <option value="pie" {% if chart.chart_type == "PieChart" %}selected{% endif %}>Pie Chart</option>
+                                                    <option value="bar" {% if chart.chart_type == "BarChart" %}selected{% endif %}>Bar Chart</option>
+                                                    <option value="scatter" {% if chart.chart_type == "Scatter" %}selected{% endif %}>Scatter Chart</option>
+                                                    <option value="line" {% if chart.chart_type == "Line" %}selected{% endif %}>Line Chart</option>
                                                 </select>
                                             </div>
 
@@ -281,10 +281,10 @@
                             >
                                 <option value="">Select Chart Type</option>
                                 <!-- Display chart options with value format 1D-PieChart, 1D-BarChart, etc. -->
-                                <option value="1D-PieChart">Pie Chart (1D)</option>
-                                <option value="1D-BarChart">Bar Chart (1D)</option>
-                                <option value="2D-Scatter">Scatter Chart (2D)</option>
-                                <option value="2D-Line">Line Chart (2D)</option>
+                                <option value="pie">Pie Chart</option>
+                                <option value="bar">Bar Chart</option>
+                                <option value="scatter">Scatter Chart</option>
+                                <option value="line">Line Chart</option>
                             </select>
                         </div>
 
@@ -349,21 +349,16 @@
             <script>
                 // Wait for the DOM to be fully loaded before running the function
                 document.addEventListener('DOMContentLoaded', function() {
+                    
                     // Handle chart type change
                     function handleChartTypeChange() {
-                        const chartType = document.getElementById("chartType").value;
+                        document.getElementById("xColumnDiv").style.display = "block";
 
                         // Split the value into chart type and chart kind
-                        const [type, chart] = chartType.split('-');
+   
 
                         // Handle chart selection
-                        if (type === '1D') {
-                            document.getElementById("xColumnDiv").style.display = "block";
-                            document.getElementById("yColumnDiv").style.display = "none"; // Hide yColumn for 1D chart
-                        } else if (type === '2D') {
-                            document.getElementById("xColumnDiv").style.display = "block";
-                            document.getElementById("yColumnDiv").style.display = "block"; // Show yColumn for 2D chart
-                        }
+
                     }
 
                     // Bind the event handler to the chart type dropdown

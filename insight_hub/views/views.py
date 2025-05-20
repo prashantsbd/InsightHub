@@ -25,12 +25,19 @@ def dashboard(request, id):
                 "description": chart.description,
                 "data": chart.get_chart_data(),
             })
-            print(chart.get_chart_options())
-        print(chart_data)
         return render(request,'insighthub/dashboard.html',{"dashboard":dashboard_obj,"combined":zip(chart_objs,chart_data),"charts":chart_objs,"chart_data":chart_data})
     elif request.user.is_authenticated:
         if request.user == dashboard_obj.user or request.user in dashboard_obj.allowed_users.all():
-            return render(request,'insighthub/dashboard.html',{"dashboard":dashboard_obj})      
+            chart_objs=Chart.objects.filter(dashboard=dashboard_obj)
+            chart_data = []
+            print(chart_objs)
+            for chart in chart_objs:
+                chart_data.append({
+                    "title": chart.title,
+                    "description": chart.description,
+                    "data": chart.get_chart_data(),
+                })
+            return render(request,'insighthub/dashboard.html',{"dashboard":dashboard_obj,"combined":zip(chart_objs,chart_data),"charts":chart_objs,"chart_data":chart_data})
         else:
             return HttpResponseForbidden("You're not allowed to view this private dashboard.")
     else:
@@ -109,7 +116,7 @@ def create_chart(request,id):
                     description=request.POST.get("description")
                     x_column=request.POST.get("x_column")
                     y_column=request.POST.get("y_column")
-                    chart_obj=Chart.objects.create(dashboard=dashboard_obj.first(),chart_type=chart_type[3:],title=title, description=description,x_column=x_column,y_column=y_column)
+                    chart_obj=Chart.objects.create(dashboard=dashboard_obj.first(),chart_type=chart_type,title=title, description=description,x_column=x_column,y_column=y_column)
                     
                     csv_file = CSVFile.objects.create(chart=chart_obj, file_path=csv_file)
 
