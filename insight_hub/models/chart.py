@@ -28,6 +28,7 @@ class Chart(models.Model):
     description = models.TextField(null=True, blank=True)
     x_column = models.CharField(max_length=100, null=False, default='default_x_column')
     y_column =models.CharField(max_length=100, null=True, default=None)
+    operation=models.CharField(max_length=100, null=True, default=None)
 
     def __str__(self):
         return f"Chart: {self.title} ({self.chart_type})"

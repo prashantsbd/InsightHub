@@ -11,7 +11,7 @@ def _stringify_counts(counts, x_column, chart_type):
 def generate_grouped_chart(df, x_column, y_column, chart_type):
     if y_column:
         # Group by x_column and sum y_column
-        grouped = df.groupby(x_column)[y_column].sum()
+        grouped = df.groupby(x_column)[y_column].mean()
         return _stringify_counts(grouped, y_column, chart_type)
     else:
         # Just count occurrences of each x_column value
