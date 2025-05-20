@@ -46,10 +46,16 @@
     <div class="my-button-contain flex flex-col justify-center text-center space-y-4">
         <div class="header-container relative">
             <div class="header font-bold text-4xl">Dashboard: <span class="text-blue-600">{{ dashboard.title }}</span></div>
-            <div class="like-info absolute right-10 top-50">
-                <button id="like-button">
-                    <i class="fa-regular fa-thumbs-up like-logo"></i> 
-                </button>
+            <div class="like-info absolute right-10 top-50 bg-blue-100 border-1 border-blue-100 rounded-xl px-2">
+                {% if request.user.is_authenticated %}
+                    <button id="like-button">
+                        <i class="{% if is_liked %}fa-solid{% else %}fa-regular{% endif %} fa-thumbs-up like-logo"></i> 
+                    </button>
+                {% else %}
+                    <button id="like-button">
+                        <i class="fa-regular fa-thumbs-up like-logo"></i> 
+                    </button>
+                {% endif %}
                 <span id="likes-count" >{{ dashboard.number_of_likes }} </span>
             </div>
         </div>
@@ -473,6 +479,7 @@
                 const likeBtn = document.getElementById('like-button');
                 const likesCountElement = document.getElementById('likes-count');
                 const likeIcon = likeBtn.querySelector('i');
+                const csrfToken = document.querySelector('[name="csrfmiddlewaretoken"]').value;
 
                 // Dashboard ID dynamically
                 const dashboardId = '{{ dashboard.id }}';
@@ -482,12 +489,13 @@
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',
+                            'X-CSRFToken': csrfToken,
                         },
                         body: JSON.stringify({ dashboard_id: dashboardId })
                     })
                     .then(response => response.json())
                     .then(data => {
-                        if (data.is_like) {
+                        if (data.is_liked) {
                             // Change icon to solid thumbs-up (liked)
                             likeIcon.classList.remove('fa-regular');
                             likeIcon.classList.add('fa-solid');
