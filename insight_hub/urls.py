@@ -13,7 +13,7 @@ urlpatterns = [
     path("update_chart/<uuid:id>/",views.update_chart,name="update_chart"),
     path("delete_chart/<int:id>/",views.delete_chart,name="delete_chart"),
 
-
+    path("api/like_dashboard/",api_views.like_dashboard,name="like_dashboard"),
     path("api/register/", api_accounts.register_api, name="register_api"),
     path("api/login/",api_accounts.login_api,name="login_api"),
     path("api/upload_csv/",api_views.upload_csv,name="upload_csv"),

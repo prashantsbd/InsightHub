@@ -19,8 +19,8 @@ class Dashboard(models.Model):
     def number_of_likes(self):
         a=self.likes.count()
         if a>1:
-            return (str(a)+" likes")
+            return (str(a))
         elif a<1:
             return ("")
         else:
-            return (str(a)+" like")
+            return (str(a))
