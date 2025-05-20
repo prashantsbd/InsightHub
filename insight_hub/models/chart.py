@@ -71,4 +71,12 @@ class Chart(models.Model):
             df = pd.read_csv(csv_file.path)
         except Exception as e:
             return {"error": f"Error reading CSV: {str(e)}"}
-        return list(df.columns)
+
+        all_columns = list(df.columns)
+        numeric_columns = list(df.select_dtypes(include='number').columns)
+
+        return {
+            "all": all_columns,
+            "numeric": numeric_columns
+        }
+

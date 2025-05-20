@@ -1,41 +1,28 @@
-# chart_utils.py
 import pandas as pd
 
-def generate_line_chart(df, y_column):
-    counts = df[y_column].value_counts()
+def _stringify_counts(counts, x_column, chart_type):
     return {
-        "labels": counts.index.tolist(),
+        "labels": [str(label) for label in counts.index.tolist()],
         "data": counts.values.tolist(),
-        "type": "line",
-        "column":y_column
+        "type": chart_type,
+        "column": x_column
     }
 
-def generate_bar_chart(df, y_column):
-    counts = df[y_column].value_counts()
-    return {
-        "labels": counts.index.tolist(),
-        "data": counts.values.tolist(),
-        "type": "bar",
-        "column":y_column
-    }
+def generate_line_chart(df, x_column):
+    counts = df[x_column].value_counts()
+    return _stringify_counts(counts, x_column, "line")
 
-def generate_scatter_chart(df, y_column):
-    counts = df[y_column].value_counts()
-    return {
-        "labels": counts.index.tolist(),
-        "data": counts.values.tolist(),
-        "type": "scatter",
-        "column":y_column
-    }
+def generate_bar_chart(df, x_column):
+    counts = df[x_column].value_counts()
+    return _stringify_counts(counts, x_column, "bar")
 
-def generate_pie_chart(df, y_column):
-    counts = df[y_column].value_counts()
-    return {
-        "labels": counts.index.tolist(),
-        "data": counts.values.tolist(),
-        "type": "pie",
-        "column":y_column
-    }
+def generate_scatter_chart(df, x_column):
+    counts = df[x_column].value_counts()
+    return _stringify_counts(counts, x_column, "scatter")
+
+def generate_pie_chart(df, x_column):
+    counts = df[x_column].value_counts()
+    return _stringify_counts(counts, x_column, "pie")
 
 # Chart type → function map
 chart_function_map = {
