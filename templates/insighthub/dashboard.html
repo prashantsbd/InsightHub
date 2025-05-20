@@ -43,14 +43,14 @@
             {% if dashboard.charts.exists %}
                 {% for chart in dashboard.charts.all %}
                     <div class="flex flex-col justify-start h-screen space-y-3 items-start border-2 border-blue-200 rounded-xl p-6 shadow-lg shadow-xl shadow-blue-300/50 overflow-y-auto">
-                        <div class="top-column flex justify-between items-center w-full">
+                        <div class="top-column flex justify-between w-full">
                             <div class="dash-info-left order-1 flex flex-col flex-grow space-y-4">
                                 <div class="dash-title text-xl text-blue-600 font-bold">{{ chart.title }}</div>
                             </div>
                             <div class="dash-info-right order-2">
-                                <div class="function-group flex space-x-2">
+                                <div class="function-group flex space-x-2 items-top">
                                     <button 
-                                        class="dash-edit flex items-center cursor-pointer bg-amber-600 text-white text-sm font-semibold px-3 py-0.5 border-1 border-amber-600 rounded-lg"
+                                        class="dash-edit flex items-center cursor-pointer bg-amber-600 text-white text-sm font-semibold px-3 py-1 border-1 border-amber-600 rounded-lg"
                                         data-bs-toggle="modal" 
                                         data-bs-target="#editChartModal-{{ chart.id }}"
                                         data-id="{{ chart.id }}"
@@ -58,7 +58,7 @@
                                         <i class="fa-solid fa-pen-to-square"></i>
                                     </button>
                                     <button 
-                                        class="dash-delete flex items-center cursor-pointer bg-red-600 text-white text-sm font-semibold px-3 py-0.5 border-1 border-red-600 rounded-lg"
+                                        class="dash-delete flex items-center cursor-pointer bg-red-600 text-white text-sm font-semibold px-3 py-1 border-1 border-red-600 rounded-lg"
                                         data-bs-toggle="modal" 
                                         data-bs-target="#deleteChartModal-{{ chart.id }}"
                                         data-id="{{ chart.id }}"
@@ -86,7 +86,7 @@
                                     </div>
                                     <div class="mt-6">
                                         
-                                        <form id="deleteChartForm-{{ chart.id }}" action="/delete_chart/{{ chart.id }}/" method="POST">
+                                        <form id="deleteChartForm-{{ chart.id }}" action="delete_chart/{{ chart.id }}/" method="POST">
                                             {% csrf_token %}
                                             <!-- Hidden input to pass the dashboard ID -->
                                             <input type="hidden" name="dashboard_id" value="{{ dashboard.id }}">
@@ -122,7 +122,6 @@
                                             <select
                                                 id="update-chartType"
                                                 class="mt-1 block w-full rounded-md border border-blue-200 px-3 py-2 shadow-sm focus:ring-blue-400 focus:border-blue-400"
-                                                onchange="console.log('hello')"
                                                 required
                                             >
                                                 <option value="">Select Chart Type</option>
@@ -138,6 +137,7 @@
                                         <div id="xCol" class="mb-4">
                                             <label for="xCol" class="block text-sm font-semibold text-gray-700">Select X Column<span class="text-red-600">*</span></label>
                                             <select id="xCol" class="mt-1 block w-full rounded-md border border-blue-200 px-3 py-2 shadow-sm focus:ring-blue-400 focus:border-blue-400" required>
+                                                <option value="" selected>Select Chart Type</option>
                                                 {%for i in chart.get_chart_options %}
                                                     <option value="{{i}}">{{i}}</option>
                                                 {%endfor%}
@@ -147,6 +147,7 @@
                                         <div id="yCol" class="mb-4">
                                             <label for="yCol" class="block text-sm font-semibold text-gray-700">Select Y Column<span class="text-red-600">*</span></label>
                                             <select id="yCol" class="mt-1 block w-full rounded-md border border-blue-200 px-3 py-2 shadow-sm focus:ring-blue-400 focus:border-blue-400">
+                                                <option value="" selected>Select Chart Type</option>
                                                 {%for i in chart.get_chart_options %}
                                                     <option value="{{i}}">{{i}}</option>
                                                 {%endfor%}
@@ -296,82 +297,86 @@
 {% endblock %}
 
 {% block scripts %}
-    <script>
-        // Wait for the DOM to be fully loaded before running the function
-        document.addEventListener('DOMContentLoaded', function() {
-            // Handle chart type change
-            function handleChartTypeChange() {
-                const chartType = document.getElementById("chartType").value;
+    {% if request.user.is_authenticated %}
+        {% if request.user == dashboard.user%}
+            <script>
+                // Wait for the DOM to be fully loaded before running the function
+                document.addEventListener('DOMContentLoaded', function() {
+                    // Handle chart type change
+                    function handleChartTypeChange() {
+                        const chartType = document.getElementById("chartType").value;
 
-                // Split the value into chart type and chart kind
-                const [type, chart] = chartType.split('-');
+                        // Split the value into chart type and chart kind
+                        const [type, chart] = chartType.split('-');
 
-                // Handle chart selection
-                if (type === '1D') {
-                    document.getElementById("xColumnDiv").style.display = "block";
-                    document.getElementById("yColumnDiv").style.display = "none"; // Hide yColumn for 1D chart
-                } else if (type === '2D') {
-                    document.getElementById("xColumnDiv").style.display = "block";
-                    document.getElementById("yColumnDiv").style.display = "block"; // Show yColumn for 2D chart
-                }
-            }
+                        // Handle chart selection
+                        if (type === '1D') {
+                            document.getElementById("xColumnDiv").style.display = "block";
+                            document.getElementById("yColumnDiv").style.display = "none"; // Hide yColumn for 1D chart
+                        } else if (type === '2D') {
+                            document.getElementById("xColumnDiv").style.display = "block";
+                            document.getElementById("yColumnDiv").style.display = "block"; // Show yColumn for 2D chart
+                        }
+                    }
 
-            // Bind the event handler to the chart type dropdown
-            document.getElementById("chartType").addEventListener("change", handleChartTypeChange);
+                    // Bind the event handler to the chart type dropdown
+                    document.getElementById("chartType").addEventListener("change", handleChartTypeChange);
 
-            // Handle file upload and validate CSV
-            const csvFileInput = document.getElementById("csvFile");
+                    // Handle file upload and validate CSV
+                    const csvFileInput = document.getElementById("csvFile");
 
-            // Function to validate file and fetch columns
-            function validateFileAndFetchColumns(event) {
-                const fileInput = event.target;
-                const file = fileInput.files[0];
-                const fileErrorMessage = document.getElementById("fileErrorMessage");
-                fileErrorMessage.style.display = "none"; // Hide error message
-                const formData = new FormData();
-                formData.append("main_file", file);
+                    // Function to validate file and fetch columns
+                    function validateFileAndFetchColumns(event) {
+                        const fileInput = event.target;
+                        const file = fileInput.files[0];
+                        const fileErrorMessage = document.getElementById("fileErrorMessage");
+                        fileErrorMessage.style.display = "none"; // Hide error message
+                        const formData = new FormData();
+                        formData.append("main_file", file);
 
-                // Send file to the backend for processing
-                fetch("/api/upload_csv/", {
-                    method: "POST",
-                    body: formData,
-                    headers: {
-                        'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
-                    },
-                })
-                .then(response => response.json())
-                .then(data => {
-                    // Clear previous options and populate x_column options with API response columns
-                    const xColumnSelect = document.getElementById("xColumn");
-                    xColumnSelect.innerHTML = ""; // Clear previous options
-                    const defaultXOption = document.createElement("option");
-                    defaultXOption.value = "";
-                    defaultXOption.textContent = "Select a column";
-                    xColumnSelect.appendChild(defaultXOption);
-                    Object.keys(data.data.columns).forEach(col => {
-                        const option = document.createElement("option");
-                        option.value = col;
-                        option.textContent = col;
-                        xColumnSelect.appendChild(option);
-                    });
-                    const yColumnSelect = document.getElementById("yColumn");
-                    yColumnSelect.innerHTML = ""; // Clear previous options
-                    const defaultYOption = document.createElement("option");
-                    defaultYOption.value = "";
-                    defaultYOption.textContent = "Select a column";
-                    yColumnSelect.appendChild(defaultYOption);
-                    Object.keys(data.data.columns).forEach(col => {
-                        const option = document.createElement("option");
-                        option.value = col;
-                        option.textContent = col;
-                        yColumnSelect.appendChild(option);
-                    });
-                })
-                .catch(error => {
-                    console.error("Error uploading CSV:", error);
+                        // Send file to the backend for processing
+                        fetch("/api/upload_csv/", {
+                            method: "POST",
+                            body: formData,
+                            headers: {
+                                'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+                            },
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            // Clear previous options and populate x_column options with API response columns
+                            const xColumnSelect = document.getElementById("xColumn");
+                            xColumnSelect.innerHTML = ""; // Clear previous options
+                            const defaultXOption = document.createElement("option");
+                            defaultXOption.value = "";
+                            defaultXOption.textContent = "Select a column";
+                            xColumnSelect.appendChild(defaultXOption);
+                            Object.keys(data.data.columns).forEach(col => {
+                                const option = document.createElement("option");
+                                option.value = col;
+                                option.textContent = col;
+                                xColumnSelect.appendChild(option);
+                            });
+                            const yColumnSelect = document.getElementById("yColumn");
+                            yColumnSelect.innerHTML = ""; // Clear previous options
+                            const defaultYOption = document.createElement("option");
+                            defaultYOption.value = "";
+                            defaultYOption.textContent = "Select a column";
+                            yColumnSelect.appendChild(defaultYOption);
+                            Object.keys(data.data.columns).forEach(col => {
+                                const option = document.createElement("option");
+                                option.value = col;
+                                option.textContent = col;
+                                yColumnSelect.appendChild(option);
+                            });
+                        })
+                        .catch(error => {
+                            console.error("Error uploading CSV:", error);
+                        });
+                    }
+                    csvFileInput.addEventListener('change', validateFileAndFetchColumns);
                 });
-            }
-            csvFileInput.addEventListener('change', validateFileAndFetchColumns);
-        });
-    </script>
+            </script>
+        {% endif %}
+    {% endif %}
 {% endblock %}
