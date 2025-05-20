@@ -11,6 +11,16 @@ class Dashboard(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)  # Automatically set the time when created
     updated_at = models.DateTimeField(auto_now=True)  # Automatically update on every save
     allowed_users = models.ManyToManyField(User, related_name="shared_dashboards", blank=True)
+    likes = models.ManyToManyField(User, related_name='dashboard_like',blank=True)
 
     def __str__(self):
         return self.title
+
+    def number_of_likes(self):
+        a=self.likes.count()
+        if a>1:
+            return (str(a)+" likes")
+        elif a<1:
+            return ("")
+        else:
+            return (str(a)+" like")

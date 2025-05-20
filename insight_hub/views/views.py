@@ -26,6 +26,7 @@ def dashboard(request, id):
                 "data": chart.get_chart_data(),
             })
         print(chart_data)
+        # if dashboard_obj.objects.
         return render(request,'insighthub/dashboard.html',{"dashboard":dashboard_obj,"combined":zip(chart_objs,chart_data),"charts":chart_objs,"chart_data":chart_data})
     elif request.user.is_authenticated:
         if request.user == dashboard_obj.user or request.user in dashboard_obj.allowed_users.all():
