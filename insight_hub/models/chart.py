@@ -51,7 +51,7 @@ class Chart(models.Model):
         if not chart_func:
             return {"error": "Unsupported chart type."}
 
-        return chart_func(df, self.x_column)
+        return chart_func(df, self.x_column, self.y_column if hasattr(self, 'y_column') else None)
         # Pass appropriate args
         # if self.chart_type == "PieChart":
         #     return chart_func(df, self.x_column)

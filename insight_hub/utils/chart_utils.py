@@ -8,26 +8,24 @@ def _stringify_counts(counts, x_column, chart_type):
         "column": x_column
     }
 
-def generate_line_chart(df, x_column):
-    counts = df[x_column].value_counts()
-    return _stringify_counts(counts, x_column, "line")
+def generate_grouped_chart(df, x_column, y_column, chart_type):
+    if y_column:
+        # Group by x_column and sum y_column
+        grouped = df.groupby(x_column)[y_column].sum()
+    else:
+        # Just count occurrences of each x_column value
+        grouped = df[x_column].value_counts()
+    return _stringify_counts(grouped, x_column, chart_type)
 
-def generate_bar_chart(df, x_column):
-    counts = df[x_column].value_counts()
-    return _stringify_counts(counts, x_column, "bar")
-
-def generate_scatter_chart(df, x_column):
-    counts = df[x_column].value_counts()
-    return _stringify_counts(counts, x_column, "scatter")
-
-def generate_pie_chart(df, x_column):
+def generate_pie_chart(df, x_column, y_column=None):
+    # Always ignore y_column for pie chart
     counts = df[x_column].value_counts()
     return _stringify_counts(counts, x_column, "pie")
 
-# Chart type → function map
+# Unified chart function map
 chart_function_map = {
-    "line": generate_line_chart,
-    "bar": generate_bar_chart,
-    "pie": generate_pie_chart,
-    "scatter": generate_scatter_chart,
+    "line": lambda df, x, y=None: generate_grouped_chart(df, x, y, "line"),
+    "bar": lambda df, x, y=None: generate_grouped_chart(df, x, y, "bar"),
+    "scatter": lambda df, x, y=None: generate_grouped_chart(df, x, y, "scatter"),
+    "pie": generate_pie_chart,  # y_column is ignored
 }
