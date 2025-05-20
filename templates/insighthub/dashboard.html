@@ -3,6 +3,7 @@
 {% block title %}dynamically title here{% endblock %}
 
 {% block header %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <header class="bg-white shadow-sm rounded-b-xl border-b border-blue-100 sticky top-0 z-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between h-16 items-center">
         <a href="{% url 'index' %}" class="no-underline">
@@ -41,7 +42,7 @@
     <div class="my-dashboard-container">
         <div class="boiler-box grid grid-cols-2 w-full gap-8 py-8">
             {% if dashboard.charts.exists %}
-                {% for chart in dashboard.charts.all %}
+                {% for chart,data in combined %}
                     <div class="flex flex-col justify-start h-screen space-y-3 items-start border-2 border-blue-200 rounded-xl p-6 shadow-lg shadow-xl shadow-blue-300/50 overflow-y-auto">
                         <div class="top-column flex justify-between w-full">
                             <div class="dash-info-left order-1 flex flex-col flex-grow space-y-4">
@@ -71,6 +72,47 @@
                         <div class="charts-all flex space-x-3">
                             <div class="chart bg-blue-100 border-1 border-blue-100 rounded-xl px-2">{{ chart.chart_type }}</div>
                         </div>
+<div class="chart-container">
+      <canvas id="chart{{ forloop.counter }}"></canvas>
+      <script>
+        const ctx{{ forloop.counter }} = document.getElementById("chart{{ forloop.counter }}").getContext("2d");
+        new Chart(ctx{{ forloop.counter }}, {
+          type: "pie",
+          data: {
+            labels: {{ data.data.labels|safe  }},
+            datasets: [{
+              label: "{{ chart.title }}",
+              data: {{ data.data.data|safe }},
+              backgroundColor: [
+                'rgba(255, 99, 132, 0.2)',
+                'rgba(54, 162, 235, 0.2)',
+                'rgba(255, 206, 86, 0.2)',
+                'rgba(75, 192, 192, 0.2)'
+              ],
+              borderColor: [
+                'rgba(255, 99, 132, 1)',
+                'rgba(54, 162, 235, 1)',
+                'rgba(255, 206, 86, 1)',
+                'rgba(75, 192, 192, 1)'
+              ],
+              borderWidth: 1
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: {
+                position: 'top',
+              },
+              title: {
+                display: true,
+                text: "{{ chart.title }}"
+              }
+            }
+          }
+        });
+      </script>
+    </div>
                         <div class="chart-describe overflow-hidden text-ellipsis line-clamp-3 text-sky-600">{% if chart.description %}{{chart.description}}{%endif%}</div>
                     </div>
                     <div class="modal fade" id="deleteChartModal-{{ chart.id }}" tabindex="-1" aria-labelledby="deleteChartModalLabel" aria-hidden="true">
