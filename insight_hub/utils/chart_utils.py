@@ -19,7 +19,7 @@ def generate_bar_chart(df, y_column):
         "column":y_column
     }
 
-def generate_scatter_chart(df, y_column,x_column):
+def generate_scatter_chart(df, y_column):
     counts = df[y_column].value_counts()
     return {
         "labels": counts.index.tolist(),

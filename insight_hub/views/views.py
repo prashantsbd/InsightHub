@@ -84,13 +84,13 @@ def update_dashboard(request,id):
                         dashboard_obj.is_public=is_public
                         dashboard_obj.save()
                         messages.success(request, 'Dashboard Updated!')
-                        return redirect(f"/dashboard/{id}")
+                        return redirect(f"index")
                     else:
                         messages.error(request, "Title can't be empty")
-                        return redirect(f"/dashboard/{id}")
+                        return redirect(f"index")
                 else:
                     messages.error(request, 'Only owner can update dashboard')
-                    return redirect(f"/dashboard/{id}")
+                    return redirect(f"index")
             else:
                 messages.error(request, 'Invalid dashboard ID')
                 return redirect("index")
