@@ -46,7 +46,7 @@
     <div class="my-button-contain flex flex-col justify-center text-center space-y-4">
         <div class="header-container relative">
             <div class="header font-bold text-4xl">Dashboard: <span class="text-blue-600">{{ dashboard.title }}</span></div>
-            <div class="like-info absolute right-10 top-50 bg-blue-100 border-1 border-blue-100 rounded-xl px-2">
+            <div class="like-info absolute right-10 top-10 bg-blue-100 border-1 border-blue-100 rounded-xl px-2">
                 {% if request.user.is_authenticated %}
                     <button id="like-button">
                         <i class="{% if is_liked %}fa-solid{% else %}fa-regular{% endif %} fa-thumbs-up like-logo"></i> 
@@ -72,10 +72,10 @@
         {% endif %}
     </div>
     <div class="my-dashboard-container">
-        <div class="boiler-box grid grid-cols-2 w-full gap-8 py-8">
+        <div class="boiler-box grid grid-cols-1 md:grid-cols-2 w-full gap-8 py-8">
             {% if dashboard.charts.exists %}
                 {% for chart,data in combined %}
-                    <div class="flex flex-col justify-start h-screen space-y-3 items-start border-2 border-blue-200 rounded-xl p-6 shadow-lg shadow-xl shadow-blue-300/50 overflow-y-auto">
+                    <div class="flex flex-col justify-start h-96 md:h-screen space-y-3 items-start border-2 border-blue-200 rounded-xl p-6 shadow-lg shadow-xl shadow-blue-300/50 overflow-y-auto">
                         <div class="top-column flex justify-between w-full">
                             <div class="dash-info-left order-1 flex flex-col flex-grow space-y-4">
                                 <div class="dash-title text-xl text-blue-600 font-bold">{{ chart.title }}</div>
