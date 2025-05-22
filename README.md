@@ -56,6 +56,9 @@ pip install -r requirements.txt
 
 ### 4. Setup .env file
 
+```bash
+cp .env.example .env
+```
 Fill in values like 'GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET', 'GITHUB_CLIENT_ID' and 'GITHUB_CLIENT_SECRET'
 
 ### 5. Apply migrations
