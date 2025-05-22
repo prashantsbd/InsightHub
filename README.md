@@ -30,3 +30,75 @@ Insight Hub is a Django-based web application featuring authentication, social l
 ```bash
 git clone https://github.com/yourusername/insight-hub.git
 cd insight-hub
+```
+
+### 2. Create and activate virtual environment
+
+#### macOS:
+
+```bash 
+python3 -m venv venv
+source venv/bin/activate
+```
+
+#### Windows:
+
+```bash 
+python3 -m venv venv
+venv\Scripts\activate
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Setup .env file
+
+Fill in values like 'GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET', 'GITHUB_CLIENT_ID' and 'GITHUB_CLIENT_SECRET'
+
+### 5. Apply migrations
+
+```bash 
+python manage.py migrate
+```
+
+### 6. Create a superuser
+
+```bash 
+python manage.py createsuperuser
+```
+Follow prompts for username, email, and password.
+
+### 7. Run the development server
+
+```bash
+python manage.py runserver
+```
+Visit: http://127.0.0.1:8000/admin
+
+---
+
+### ⚙️ Django Admin Configuration
+
+#### ➤ Add Site
+
+1. Go to [http://127.0.0.1:8000/admin](http://127.0.0.1:8000/admin)
+2. Navigate to **Sites**
+3. Edit or create a new site:
+   - **Domain name**: `127.0.0.1:8000`
+   - **Name**: `Local Dev`
+
+---
+
+#### ➤ Add Social Applications
+
+1. Go to **Social Applications** in the Django admin
+2. Add a new app for each provider:
+   - **Provider**: Google / GitHub
+   - **Name**: `Google Login`, `GitHub Login`
+   - **Client ID & Secret**: from your developer console
+   - **Sites**: Select the site you created (`Local Dev`)
+
+---
