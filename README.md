@@ -66,6 +66,7 @@ Fill in values like 'GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET', 'GITHUB_CLIENT_I
 ```bash 
 python manage.py migrate
 ```
+The `db.sqlite3` file (your local database) is automatically created when you run this cmd
 
 ### 6. Create a superuser
 
