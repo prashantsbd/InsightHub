@@ -79,7 +79,6 @@ Follow prompts for username, email, and password.
 ```bash
 python manage.py runserver
 ```
-Visit: http://127.0.0.1:8000/admin
 
 ---
 
@@ -105,3 +104,17 @@ Visit: http://127.0.0.1:8000/admin
    - **Sites**: Select the site you created (`Local Dev`)
 
 ---
+
+### 📁 Create Media Directories
+
+Run the following to create required folders:
+
+```bash
+mkdir -p media/csv_files media/qr_codes
+```
+
+---
+
+### 🤝 Contribution
+
+Feel free to fork and contribute via Pull Requests.
