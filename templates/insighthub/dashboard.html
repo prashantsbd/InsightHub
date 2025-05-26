@@ -106,181 +106,184 @@
                         <div class="charts-all flex space-x-3">
                             <div class="chart bg-blue-100 border-1 border-blue-100 rounded-xl px-2">{{ chart.chart_type }}</div>
                         </div>
-<div class="chart-container flex w-5/6 justify-center">
-      <canvas id="chart{{ forloop.counter }}"></canvas>
-      <script>
-        const ctx{{ forloop.counter }} = document.getElementById("chart{{ forloop.counter }}").getContext("2d");
-        new Chart(ctx{{ forloop.counter }}, {
-          type: "{{ data.data.type  }}",
-          data: {
-            labels: {{ data.data.labels|safe  }},
-            datasets: [{
-              label: "{{ data.data.column }}",
-              data: {{ data.data.data|safe }},
-              backgroundColor: [
-                'rgba(255, 99, 132, 0.2)',
-                'rgba(54, 162, 235, 0.2)',
-                'rgba(255, 206, 86, 0.2)',
-                'rgba(75, 192, 192, 0.2)'
-              ],
-              borderColor: [
-                'rgba(255, 99, 132, 1)',
-                'rgba(54, 162, 235, 1)',
-                'rgba(255, 206, 86, 1)',
-                'rgba(75, 192, 192, 1)'
-              ],
-              borderWidth: 1
-            }]
-          },
-          options: {
-            responsive: true,
-            plugins: {
-              legend: {
-                position: 'top',
-              },
-              title: {
-                display: false,
-                text: "{{ chart.title }}"
-              }
-            }
-          }
-        });
-      </script>
-    </div>
-                <div class="chart-describe overflow-hidden text-ellipsis line-clamp-3 text-sky-600">{% if chart.description %}{{chart.description}}{%endif%}</div>
-                    </div>
-                    {% if request.user == dashboard.user%}
-                        <div class="modal fade" id="deleteChartModal-{{ chart.id }}" tabindex="-1" aria-labelledby="deleteChartModalLabel" aria-hidden="true">
-                            <div class="modal-dialog modal-dialog-centered modal-sm">
-                                <div class="modal-content">
-                                    <div class="modal-body">
-                                        <div class="warn-contain flex flex-col space-y-4">
-                                            <div class="top-wrap flex">
-                                                <div class="ask text-xl font-semibold flex flex-grow">Are you sure?</div>
-                                                <button type="button" class="btn-close focus:shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <div class="chart-container flex w-5/6 justify-center relative">
+                            <div class="absolute top-full left-1/2 -translate-x-1/2 text-sm font-semibold text-slate-600">
+                                @{{ chart.x_column }}
+                            </div>
+                            <canvas id="chart{{ forloop.counter }}"></canvas>
+                            <script>
+                            const ctx{{ forloop.counter }} = document.getElementById("chart{{ forloop.counter }}").getContext("2d");
+                            new Chart(ctx{{ forloop.counter }}, {
+                                type: "{{ data.data.type  }}",
+                                data: {
+                                labels: {{ data.data.labels|safe  }},
+                                datasets: [{
+                                    label: "{{ data.data.column }}",
+                                    data: {{ data.data.data|safe }},
+                                    backgroundColor: [
+                                    'rgba(255, 99, 132, 0.2)',
+                                    'rgba(54, 162, 235, 0.2)',
+                                    'rgba(255, 206, 86, 0.2)',
+                                    'rgba(75, 192, 192, 0.2)'
+                                    ],
+                                    borderColor: [
+                                    'rgba(255, 99, 132, 1)',
+                                    'rgba(54, 162, 235, 1)',
+                                    'rgba(255, 206, 86, 1)',
+                                    'rgba(75, 192, 192, 1)'
+                                    ],
+                                    borderWidth: 1
+                                }]
+                                },
+                                options: {
+                                responsive: true,
+                                plugins: {
+                                    legend: {
+                                    position: 'top',
+                                    },
+                                    title: {
+                                    display: false,
+                                    text: "{{ chart.title }}"
+                                    }
+                                }
+                                }
+                            });
+                            </script>
+                        </div>
+                        <div class="chart-describe pt-3 overflow-hidden text-ellipsis line-clamp-7 text-sky-600">{% if chart.description %}{{chart.description}}{%endif%}</div>
+                        </div>
+                        {% if request.user == dashboard.user%}
+                            <div class="modal fade" id="deleteChartModal-{{ chart.id }}" tabindex="-1" aria-labelledby="deleteChartModalLabel" aria-hidden="true">
+                                <div class="modal-dialog modal-dialog-centered modal-sm">
+                                    <div class="modal-content">
+                                        <div class="modal-body">
+                                            <div class="warn-contain flex flex-col space-y-4">
+                                                <div class="top-wrap flex">
+                                                    <div class="ask text-xl font-semibold flex flex-grow">Are you sure?</div>
+                                                    <button type="button" class="btn-close focus:shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <div class="happen">You want to delete this chart?</div>
                                             </div>
-                                            <div class="happen">You want to delete this chart?</div>
-                                        </div>
-                                        <div class="mt-6">
-                                            
-                                            <form id="deleteChartForm-{{ chart.id }}" action="/delete_chart/{{ chart.id }}/" method="POST">
-                                                {% csrf_token %}
-                                                <!-- Hidden input to pass the dashboard ID -->
-                                                <input type="hidden" name="dashboard_id" value="{{ dashboard.id }}">
+                                            <div class="mt-6">
                                                 
-                                                <button
-                                                    type="submit"
-                                                    class="w-full py-2 px-4 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 transition"
-                                                >
-                                                    Delete
-                                                </button>
+                                                <form id="deleteChartForm-{{ chart.id }}" action="/delete_chart/{{ chart.id }}/" method="POST">
+                                                    {% csrf_token %}
+                                                    <!-- Hidden input to pass the dashboard ID -->
+                                                    <input type="hidden" name="dashboard_id" value="{{ dashboard.id }}">
+                                                    
+                                                    <button
+                                                        type="submit"
+                                                        class="w-full py-2 px-4 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 transition"
+                                                    >
+                                                        Delete
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal fade" id="editChartModal-{{ chart.id }}" tabindex="-1" aria-labelledby="editChartModalLabel" aria-hidden="true">
+                                <div class="modal-dialog modal-dialog-scrollable modal-lg">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="editChartModalLabel">Edit Chart</h5>
+                                            <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <form class="edit-form" id="editDashboardForm-{{ chart.id }}" method="POST" action="/update_chart/{{ dashboard.id }}/">
+                                                {% csrf_token %}
+
+                                                <!-- Hidden input for chart_id -->
+                                                <input type="hidden" name="chart_id" value="{{ chart.id }}">
+                                                <!-- Chart Type Selection -->
+                                                <div class="mb-4">
+                                                    <label for="chartType{{ chart.id }}" class="update-chart-type block text-sm font-semibold text-gray-700">Chart Type<span class="text-red-600">*</span></label>
+                                                    <select
+                                                        id="update-chartType"
+                                                        name="chart_type"
+                                                        class="mt-1 block w-full rounded-md border border-blue-200 px-3 py-2 shadow-sm focus:ring-blue-400 focus:border-blue-400"
+                                                        required
+                                                    >
+                                                        <option value="">Select Chart Type</option>
+                                                        <!-- Check chart.chart_type and select the correct option -->
+                                                        <option value="pie" {% if chart.chart_type == "pie" %}selected{% endif %}>Pie Chart</option>
+                                                        <option value="bar" {% if chart.chart_type == "bar" %}selected{% endif %}>Bar Chart</option>
+                                                        <option value="scatter" {% if chart.chart_type == "scatter" %}selected{% endif %}>Scatter Chart</option>
+                                                        <option value="line" {% if chart.chart_type == "line" %}selected{% endif %}>Line Chart</option>
+                                                    </select>
+                                                </div>
+
+                                                <!-- Column Selections -->
+                                                <div id="xCol" class="mb-4">
+                                                    <label for="xCol" class="block text-sm font-semibold text-gray-700">Select X Column<span class="text-red-600">*</span></label>
+                                                    <select name="x_column" id="xCol" class="mt-1 block w-full rounded-md border border-blue-200 px-3 py-2 shadow-sm focus:ring-blue-400 focus:border-blue-400" required>
+                                                        <option value="">Select Chart Type</option>
+                                                        {%for i in chart.get_chart_options.all %}
+                                                            <option value="{{i}}" {% if chart.x_column == i %}selected{% endif %}>{{i}}</option>
+                                                        {%endfor%}
+                                                    </select>
+                                                </div>
+
+                                                <div id="yCol" class="mb-4 grid grid-cols-2 gap-6">
+                                                    <div class="y-wrapper">
+                                                        <label for="yCol" class="block text-sm font-semibold text-gray-700">Select Y Column<span class="text-slate-400 italic text-semibold text-sm"> ( For Relational Analysis )</span></label>
+                                                        <select name="y_column" id="yCol" class="mt-1 block w-full rounded-md border border-blue-200 px-3 py-2 shadow-sm focus:ring-blue-400 focus:border-blue-400">
+                                                            <option value="" {% if chart.y_column is not defined or chart.y_column == "" %} selected {% endif %}>Default: Count</option>
+                                                            {%for i in chart.get_chart_options.numeric %}
+                                                                <option value="{{i}}" {% if chart.y_column %}{% if chart.y_column == i %}selected {%endif%} {% endif %}>{{i}}</option>
+                                                            {%endfor%}
+                                                        </select>
+                                                    </div>
+                                                    <div class="opt-wrapper">
+                                                        <label for="operation" class="block text-sm font-semibold text-gray-700">Demonstrate: <span class="text-slate-400 italic text-semibold text-sm"> ( For Relational Analysis )</span></label>
+                                                        <select name="operation" id="operation" class="mt-1 block w-full rounded-md border border-blue-200 px-3 py-2 shadow-sm focus:ring-blue-400 focus:border-blue-400">
+                                                            <option value="">Select Operation</option>
+                                                            <option value="sum" {% if chart.operation == "sum" %}selected{% endif %}>Sum</option>
+                                                            <option value="avg" {% if chart.operation == "avg" %}selected{% endif %}>Average</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Title and Description -->
+                                                <div class="mb-4">
+                                                    <label for="title" class="block text-sm font-semibold text-gray-700">Title<span class="text-red-600">*</span></label>
+                                                    <input
+                                                        id="title"
+                                                        name="title"
+                                                        type="text"
+                                                        required
+                                                        class="mt-1 block w-full rounded-md border border-blue-200 px-3 py-2 shadow-sm focus:ring-blue-400 focus:border-blue-400"
+                                                        placeholder="Enter chart title"
+                                                        value={{ chart.title }}
+                                                    />
+                                                </div>
+
+                                                <div class="mb-4">
+                                                    <label for="description" class="block text-sm font-semibold text-gray-700">Description</label>
+                                                    <textarea
+                                                        name="description"
+                                                        id="description"
+                                                        class="mt-1 block w-full rounded-md border border-blue-200 px-3 py-2 shadow-sm focus:ring-blue-400 focus:border-blue-400"
+                                                        placeholder="Enter chart description"
+                                                    >{% if chart.description %}{{chart.description}}{%endif%}</textarea>
+                                                </div>
+
+                                                <!-- Submit Button -->
+                                                <div class="mt-6">
+                                                    <button
+                                                        type="submit"
+                                                        class="w-full py-2 px-4 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition"
+                                                    >
+                                                        Update Chart
+                                                    </button>
+                                                </div>
                                             </form>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="modal fade" id="editChartModal-{{ chart.id }}" tabindex="-1" aria-labelledby="editChartModalLabel" aria-hidden="true">
-                            <div class="modal-dialog modal-dialog-scrollable modal-lg">
-                                <div class="modal-content">
-                                    <div class="modal-header">
-                                        <h5 class="modal-title" id="editChartModalLabel">Edit Chart</h5>
-                                        <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
-                                    </div>
-                                    <div class="modal-body">
-                                        <form class="edit-form" id="editDashboardForm-{{ chart.id }}" method="POST" action="/update_chart/{{ dashboard.id }}/">
-                                            {% csrf_token %}
-
-                                            <!-- Hidden input for chart_id -->
-                                            <input type="hidden" name="chart_id" value="{{ chart.id }}">
-                                            <!-- Chart Type Selection -->
-                                            <div class="mb-4">
-                                                <label for="chartType{{ chart.id }}" class="update-chart-type block text-sm font-semibold text-gray-700">Chart Type<span class="text-red-600">*</span></label>
-                                                <select
-                                                    id="update-chartType"
-                                                    name="chart_type"
-                                                    class="mt-1 block w-full rounded-md border border-blue-200 px-3 py-2 shadow-sm focus:ring-blue-400 focus:border-blue-400"
-                                                    required
-                                                >
-                                                    <option value="">Select Chart Type</option>
-                                                    <!-- Check chart.chart_type and select the correct option -->
-                                                    <option value="pie" {% if chart.chart_type == "pie" %}selected{% endif %}>Pie Chart</option>
-                                                    <option value="bar" {% if chart.chart_type == "bar" %}selected{% endif %}>Bar Chart</option>
-                                                    <option value="scatter" {% if chart.chart_type == "scatter" %}selected{% endif %}>Scatter Chart</option>
-                                                    <option value="line" {% if chart.chart_type == "line" %}selected{% endif %}>Line Chart</option>
-                                                </select>
-                                            </div>
-
-                                            <!-- Column Selections -->
-                                            <div id="xCol" class="mb-4">
-                                                <label for="xCol" class="block text-sm font-semibold text-gray-700">Select X Column<span class="text-red-600">*</span></label>
-                                                <select name="x_column" id="xCol" class="mt-1 block w-full rounded-md border border-blue-200 px-3 py-2 shadow-sm focus:ring-blue-400 focus:border-blue-400" required>
-                                                    <option value="">Select Chart Type</option>
-                                                    {%for i in chart.get_chart_options.all %}
-                                                        <option value="{{i}}" {% if chart.x_column == i %}selected{% endif %}>{{i}}</option>
-                                                    {%endfor%}
-                                                </select>
-                                            </div>
-
-                                            <div id="yCol" class="mb-4 grid grid-cols-2 gap-6">
-                                                <div class="y-wrapper">
-                                                    <label for="yCol" class="block text-sm font-semibold text-gray-700">Select Y Column<span class="text-slate-400 italic text-semibold text-sm"> ( For Relational Analysis )</span></label>
-                                                    <select name="y_column" id="yCol" class="mt-1 block w-full rounded-md border border-blue-200 px-3 py-2 shadow-sm focus:ring-blue-400 focus:border-blue-400">
-                                                        <option value="" {% if chart.y_column is not defined or chart.y_column == "" %} selected {% endif %}>Default: Count</option>
-                                                        {%for i in chart.get_chart_options.numeric %}
-                                                            <option value="{{i}}" {% if chart.y_column %}{% if chart.y_column == i %}selected {%endif%} {% endif %}>{{i}}</option>
-                                                        {%endfor%}
-                                                    </select>
-                                                </div>
-                                                <div class="opt-wrapper">
-                                                    <label for="operation" class="block text-sm font-semibold text-gray-700">Demonstrate: <span class="text-slate-400 italic text-semibold text-sm"> ( For Relational Analysis )</span></label>
-                                                    <select name="operation" id="operation" class="mt-1 block w-full rounded-md border border-blue-200 px-3 py-2 shadow-sm focus:ring-blue-400 focus:border-blue-400">
-                                                        <option value="">Select Operation</option>
-                                                        <option value="sum" {% if chart.operation == "sum" %}selected{% endif %}>Sum</option>
-                                                        <option value="avg" {% if chart.operation == "avg" %}selected{% endif %}>Average</option>
-                                                    </select>
-                                                </div>
-                                            </div>
-
-                                            <!-- Title and Description -->
-                                            <div class="mb-4">
-                                                <label for="title" class="block text-sm font-semibold text-gray-700">Title<span class="text-red-600">*</span></label>
-                                                <input
-                                                    id="title"
-                                                    name="title"
-                                                    type="text"
-                                                    required
-                                                    class="mt-1 block w-full rounded-md border border-blue-200 px-3 py-2 shadow-sm focus:ring-blue-400 focus:border-blue-400"
-                                                    placeholder="Enter chart title"
-                                                    value={{ chart.title }}
-                                                />
-                                            </div>
-
-                                            <div class="mb-4">
-                                                <label for="description" class="block text-sm font-semibold text-gray-700">Description</label>
-                                                <textarea
-                                                    name="description"
-                                                    id="description"
-                                                    class="mt-1 block w-full rounded-md border border-blue-200 px-3 py-2 shadow-sm focus:ring-blue-400 focus:border-blue-400"
-                                                    placeholder="Enter chart description"
-                                                >{% if chart.description %}{{chart.description}}{%endif%}</textarea>
-                                            </div>
-
-                                            <!-- Submit Button -->
-                                            <div class="mt-6">
-                                                <button
-                                                    type="submit"
-                                                    class="w-full py-2 px-4 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition"
-                                                >
-                                                    Update Chart
-                                                </button>
-                                            </div>
-                                        </form>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    {% endif %}
+                        {% endif %}
                 {% empty %}
                     <p>No charts available.</p>
                 {% endfor %}
