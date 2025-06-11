@@ -44,7 +44,7 @@ source venv/bin/activate
 #### Windows:
 
 ```bash 
-python3 -m venv venv
+python -m venv venv
 venv\Scripts\activate
 ```
 
@@ -56,9 +56,18 @@ pip install -r requirements.txt
 
 ### 4. Setup .env file
 
-```bash
+#### macOS:
+
+```bash 
 cp .env.example .env
 ```
+
+#### Windows:
+
+```bash 
+copy .env.example .env
+```
+
 Fill in values like 'GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET', 'GITHUB_CLIENT_ID' and 'GITHUB_CLIENT_SECRET'
 
 ### 5. Apply migrations
@@ -101,7 +110,7 @@ python manage.py runserver
 2. Add a new app for each provider:
    - **Provider**: Google / GitHub
    - **Name**: `Google Login`, `GitHub Login`
-   - **Client ID & Secret**: from your developer console
+   - **Client ID & Secret Key**: from your developer console
    - **Sites**: Select the site you created (`Local Dev`)
 
 ---
@@ -110,8 +119,16 @@ python manage.py runserver
 
 Run the following to create required folders:
 
-```bash
+#### macOS:
+
+```bash 
 mkdir -p media/csv_files media/qr_codes
+```
+
+#### Windows:
+
+```bash 
+mkdir media\csv_files media\qr_codes
 ```
 
 ---
