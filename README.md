@@ -28,8 +28,8 @@ Insight Hub is a Django-based web application featuring authentication, social l
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/yourusername/insight-hub.git
-cd insight-hub
+git clone https://github.com/prashantsbd/InsightHub.git
+cd insighthub
 ```
 
 ### 2. Create and activate virtual environment
